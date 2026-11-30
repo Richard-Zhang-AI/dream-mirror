@@ -53,25 +53,15 @@ document.querySelectorAll("[data-time]").forEach((button) => {
   });
 });
 
-const dialog = document.querySelector("#seedance-dialog");
-const secondaryPlayer = document.querySelector("#seedance-video");
-const groundedPlayer = document.querySelector("#seedance-grounded");
-const inlinePlayers = [player, groundedPlayer, document.querySelector("#face-turntable")];
-
-for (const video of inlinePlayers) {
-  video.addEventListener("play", () => {
-    for (const other of inlinePlayers) {
-      if (other !== video) other.pause();
-    }
-  });
+const seedanceComparison = document.querySelector("#seedance-comparison");
+if (matchMedia("(max-width: 700px)").matches) {
+  seedanceComparison.width = 560;
+  seedanceComparison.height = 1044;
+  seedanceComparison.poster = seedanceComparison.dataset.stackedPoster;
+  seedanceComparison.src = seedanceComparison.dataset.stackedSrc;
 }
-document.querySelector("#open-seedance").addEventListener("click", () => {
-  for (const video of inlinePlayers) video.pause();
-  if (!secondaryPlayer.getAttribute("src")) secondaryPlayer.src = "assets/seedance-reference.mp4";
-  dialog.showModal();
-  secondaryPlayer.play().catch(() => {});
-});
-dialog.addEventListener("close", () => secondaryPlayer.pause());
+player.addEventListener("play", () => seedanceComparison.pause());
+seedanceComparison.addEventListener("play", () => player.pause());
 
 const motionScrub = document.querySelector("#motion-scrub");
 const motionImage = document.querySelector("#motion-image");

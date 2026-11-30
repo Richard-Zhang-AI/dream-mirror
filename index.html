@@ -6,9 +6,9 @@
   <meta name="description" content="梦幻镜像 Dream Mirror 将参考视频重建为可编辑工程，支持逐镜对照与定向修订。">
   <meta name="theme-color" content="#f8f7fa">
   <title>Dream Mirror · 梦幻镜像</title>
-  <link rel="stylesheet" href="style.css?v=style-module-demos">
+  <link rel="stylesheet" href="style.css?v=seedance-three-way">
   <script defer src="assets/motion/frames.js"></script>
-  <script defer src="app.js?v=style-module-demos"></script>
+  <script defer src="app.js?v=seedance-three-way"></script>
 </head>
 <body>
   <header class="header" id="top">
@@ -100,8 +100,8 @@
         <aside class="identity-priority" aria-labelledby="identity-priority-title">
           <p class="eyebrow">人物 ID</p>
           <h3 id="identity-priority-title">先校准人物，再进入镜头</h3>
-          <p>从最清楚的参考帧提取可见五官，独立拟合共享头模。先对比局部相似度，再在留出帧和转头预览中检查，逐镜调整机位、姿态与光照。</p>
-          <a href="#seedance-identity">看水下侧脸对照与校准流程</a>
+          <p>从参考镜头提取可见特征，分别约束角色外观与骨架运动，再用同一时间码核对不同版本。</p>
+          <a href="#seedance">查看 Seedance 三版同步对照</a>
         </aside>
 
         <section class="revision-story" aria-labelledby="revision-story-title">
@@ -385,59 +385,26 @@
           <p>初版到手部细化版。指尖落下时，键帽随接触同步下沉。</p>
         </article>
       </div>
-      <div class="secondary-result seedance-result" id="seedance">
-        <div>
-          <p class="eyebrow">Dream Mirror · 优化成片</p>
-          <h3>剪映「视频生成」案例</h3>
-          <p class="seedance-description">15.08 秒的复刻成片使用共享角色模型，贯穿草地侧跑、转身和水下镜头。</p>
-          <button class="outline-action" type="button" id="open-seedance"><span class="play-icon" aria-hidden="true"></span> 播放官网原片</button>
-        </div>
-        <figure>
-          <video id="seedance-grounded" controls playsinline preload="none" width="1000" height="562"
-            src="assets/seedance-identity.mp4" poster="assets/seedance-identity-poster.jpg"
-            aria-label="Dream Mirror「视频生成」人物 ID 优化成片"></video>
-        </figure>
-      </div>
-      <section id="seedance-identity" class="seedance-identity" aria-labelledby="seedance-id-title">
-        <header class="identity-study-heading">
+      <section class="secondary-result seedance-result" id="seedance" aria-labelledby="seedance-title">
+        <header class="seedance-heading">
           <div>
-            <p class="eyebrow">人物 ID · 独立头像实验</p>
-            <h3 id="seedance-id-title">先对准一张侧脸</h3>
+            <p class="eyebrow">Seedance · 三版同步对照</p>
+            <h3 id="seedance-title">剪映「视频生成」案例</h3>
           </div>
-          <p>水下近景能看清鼻梁、鼻尖和唇线。我们用这些轮廓拟合三维头模，再用同一个模型渲染转头。</p>
+          <p>同一时间码对照完整 15.08 秒。生成素材版包含最新的连续骨架跑步优化。</p>
         </header>
-        <div class="identity-media">
-          <figure>
-            <img src="assets/identity/reference-f222.jpg" width="528" height="528" loading="lazy"
-              alt="剪映原片第 222 帧的水下侧脸，鱼鳍遮挡下颌">
-            <figcaption><strong>剪映原片</strong><span>第 222 帧 · 局部</span></figcaption>
-          </figure>
-          <figure>
-            <video id="face-turntable" controls playsinline preload="none" width="600" height="600"
-              src="assets/identity/face-turntable.mp4" poster="assets/identity/profile-render.png"
-              aria-label="Dream Mirror 纯代码头像的 5 秒转头预览"></video>
-            <figcaption><strong>Dream Mirror · 纯代码</strong><span>同角度海报 · 5 秒转头</span></figcaption>
-          </figure>
-        </div>
-        <ol class="identity-points" role="list" aria-label="人物身份校准流程">
-          <li><strong>挑清晰帧</strong><p>标记可见轮廓。鱼鳍挡住的下颌与没有参考的正脸记为未知。</p></li>
-          <li><strong>分开拟合机位和脸</strong><p>用额头和鼻尖对齐画面，微调鼻梁和唇线的三维深度。</p></li>
-          <li><strong>锁定模板再渲染</strong><p>同一网格驱动转头。皮肤、发丝和光照分别调整。</p></li>
-          <li><strong>留出帧复测</strong><p>只量可见轮廓。侧脸比例与材质观感分别回看，再决定是否接入成片。</p></li>
-        </ol>
-        <p class="identity-measure"><strong>约 1 像素</strong><span>同镜头两帧留出样本的渲染轮廓平均偏差。皮肤受光和发际线仍有可见差距，正脸缺少清晰参考。</span></p>
-        <details class="evaluation">
-          <summary>校准依据与历次人物指标</summary>
-          <p>以第 220 帧建初始轮廓，第 218 帧做有约束的局部微调。第 216 和 222 帧共检查 8 个未用于对齐的可见点。透明渲染的轮廓偏差从 1.70 降至 1.03 个原片像素，原片边缘本身也有约 1–2 像素的标注不确定性。<a href="assets/identity/contour-check.json">查看逐点记录</a></p>
-          <p>合成匹配使用四种候选和四个已知视角。48 组含遮挡和离群点的观测中，45 组判对，3 组弃权，0 组错配。实片以共享模板和人工视角锚点重绘。</p>
-          <p>在本片参考帧的相同头部区域，草地的 7 个头部框 RGB 误差由 88.67 降至 61.57，水下 4 个调参框由 35.73 升至 38.61。此指标同时受到光照和框内背景影响。</p>
-        </details>
+        <figure>
+          <video id="seedance-comparison" controls playsinline preload="none" width="1728" height="362"
+            src="assets/seedance/comparison.mp4" poster="assets/seedance/comparison.jpg"
+            data-stacked-src="assets/seedance/comparison-stacked.mp4" data-stacked-poster="assets/seedance/comparison-stacked.jpg"
+            aria-label="剪映原片、Dream Mirror 纯代码复刻和生成素材加运动优化版的同步对照"></video>
+        </figure>
       </section>
       <details class="evaluation seedance-notes" id="ground-contact">
         <summary>跑步镜头的落脚约束</summary>
         <div class="method-workbench">
           <div class="workbench-copy">
-            <h4>成片里的落脚点</h4>
+            <h4>纯代码版的落脚点</h4>
             <p>第 75–80 帧，绿色标记是同一个地面锚点的画面投影。拖到第 81 帧可看见腾空时坐标读数消失。</p>
             <div class="foot-readout">
               <span>地面锚点 <span>（X, Z）</span></span>
@@ -481,12 +448,5 @@
     <a class="wordmark" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i></span><span>Dream Mirror</span></a>
     <p>复刻研究案例，参考素材来自<a href="https://www.jianying.com/" target="_blank" rel="noopener noreferrer">剪映官网</a>。</p>
   </footer>
-  <dialog id="seedance-dialog" aria-labelledby="seedance-title">
-    <div class="dialog-head">
-      <h2 id="seedance-title">剪映「视频生成」官网原片</h2>
-      <form method="dialog"><button aria-label="关闭原片" type="submit" autofocus>×</button></form>
-    </div>
-    <video id="seedance-video" controls playsinline preload="none" poster="assets/seedance-poster.jpg" aria-label="剪映官网「视频生成」原片"></video>
-  </dialog>
 </body>
 </html>
