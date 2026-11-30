@@ -129,3 +129,49 @@ revisionButtons.forEach((button) => {
     });
   });
 });
+
+document.querySelectorAll("[data-style-explorer]").forEach((explorer) => {
+  const steps = Array.from(explorer.querySelectorAll("[data-style-nav] a"), (link) => ({
+    link,
+    panel: document.getElementById(link.hash.slice(1)),
+  }));
+
+  function findStep(hash) {
+    const target = document.getElementById(hash.slice(1));
+    return steps.find(({ panel }) => panel.contains(target));
+  }
+
+  function showStep(selected) {
+    steps.forEach(({ link, panel }) => {
+      const active = panel === selected.panel;
+      if (!active && !panel.hidden) panel.querySelector("video")?.pause();
+      panel.hidden = !active;
+      if (active) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  showStep(findStep(location.hash) ?? steps[0]);
+  window.addEventListener("hashchange", () => {
+    const step = findStep(location.hash);
+    if (step) showStep(step);
+  });
+
+  explorer.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href^='#']");
+    if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    const step = findStep(link.hash);
+    if (!step) return;
+
+    event.preventDefault();
+    showStep(step);
+    if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+
+    step.panel.focus({ preventScroll: true });
+    const panel = step.panel.getBoundingClientRect();
+    if (panel.top < 0 || panel.top + Math.min(panel.height, 160) > window.innerHeight) {
+      step.panel.scrollIntoView({ block: "start" });
+    }
+  });
+});
