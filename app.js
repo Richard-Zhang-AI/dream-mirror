@@ -76,7 +76,7 @@ const motionFrame = document.querySelector("#motion-frame");
 
 motionScrub.addEventListener("input", () => {
   const entry = motionFrames[Number(motionScrub.value) - Number(motionScrub.min)];
-  motionImage.src = "assets/motion/frame-" + entry.frame + ".jpg";
+  motionImage.src = "assets/motion/frame-" + entry.frame + ".jpg?v=character-identity";
   motionImage.alt = "实际骨架投影，第 " + entry.frame + " 帧，" + entry.status;
   if (motionPhase.textContent !== entry.status) motionPhase.textContent = entry.status;
   motionPhase.classList.toggle("flight", !entry.anchor);
@@ -87,7 +87,7 @@ motionScrub.addEventListener("input", () => {
 motionScrub.addEventListener("pointerenter", () => {
   motionFrames.forEach(({ frame }) => {
     const image = new Image();
-    image.src = "assets/motion/frame-" + frame + ".jpg";
+    image.src = "assets/motion/frame-" + frame + ".jpg?v=character-identity";
   });
 }, { once: true });
 

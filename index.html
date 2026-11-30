@@ -6,9 +6,9 @@
   <meta name="description" content="梦幻镜像 Dream Mirror 将参考视频重建为可编辑工程，支持逐镜对照与定向修订。">
   <meta name="theme-color" content="#f8f7fa">
   <title>Dream Mirror · 梦幻镜像</title>
-  <link rel="stylesheet" href="style.css?v=frame-by-frame">
+  <link rel="stylesheet" href="style.css?v=character-identity">
   <script defer src="assets/motion/frames.js"></script>
-  <script defer src="app.js?v=frame-by-frame"></script>
+  <script defer src="app.js?v=character-identity"></script>
 </head>
 <body>
   <header class="header" id="top">
@@ -96,6 +96,13 @@
             <span>复测还有偏差 <span class="feedback-arrow" aria-hidden="true">→</span> 回到同帧对照，进入下一轮返修</span>
           </figcaption>
         </figure>
+
+        <aside class="identity-priority" aria-labelledby="identity-priority-title">
+          <p class="eyebrow">人物 ID</p>
+          <h3 id="identity-priority-title">一个角色模板，跨镜头复用</h3>
+          <p>建镜头时先固定脸型、发际线和服装标志。转身、逆光和遮挡只改变该镜头的姿态、光照与可见部分。复测时分别看角色外观是否接近参考，以及镜头切换前后是否还像同一个人。</p>
+          <a href="#seedance-identity">看剪映「视频生成」人物修订</a>
+        </aside>
 
         <section class="workflow-detail" id="workflow-detail" aria-labelledby="workflow-detail-title">
           <header class="workflow-detail-header">
@@ -232,6 +239,86 @@
             <p><a href="assets/technology/evidence.json" download>下载补充实验记录（JSON）</a></p>
           </div>
         </details>
+
+        <section class="style-pack" id="style-pack" aria-labelledby="style-pack-title">
+          <header class="style-pack-header">
+            <p class="eyebrow">风格复现</p>
+            <h3 id="style-pack-title">把参考提炼成可运行的风格包</h3>
+            <p>逐镜测量参考，把规则和出处写进工程，再用 JavaScript 把风格画出来。改完一轮，回到同一组参考验证。</p>
+          </header>
+
+          <ol class="style-pipeline" aria-label="从参考素材到渲染验证">
+            <li><strong>参考素材</strong><span>视频与关键帧</span></li>
+            <li><strong>Measure</strong><span>测配色、构图、材质与运动</span></li>
+            <li><strong>Distill</strong><span>提炼风格包与绘图组件</span></li>
+            <li><strong>Agent</strong><span>编排分镜，编写绘图与动画代码</span></li>
+            <li><strong>Render + Compare</strong><span>逐帧渲染，按时间码对照</span></li>
+          </ol>
+
+          <div class="style-specimen">
+            <h4>双墨孔版印象</h4>
+            <p class="style-specimen-subtitle">展开这次风格实验的工程记录</p>
+            <div class="style-files">
+              <details>
+                <summary><code>STYLE.md</code><span>风格规范</span></summary>
+                <div class="style-file-content">
+                  <p>暖纸打底，青墨铺大形，珊瑚红用于焦点。规范也记录了字体、网点纹理和镜头节奏。</p>
+                  <div class="style-swatches" aria-hidden="true">
+                    <span style="--swatch: #f4eee2"></span><span style="--swatch: #087a7a"></span>
+                    <span style="--swatch: #ee6c69"></span><span style="--swatch: #0a3d3f"></span>
+                  </div>
+                </div>
+              </details>
+              <details>
+                <summary><code>LEDGER.md</code><span>证据台账</span></summary>
+                <dl class="style-file-content style-ledger">
+                  <div><dt>实测 <span lang="en">Observed</span></dt><dd>参考图的网点周期约为 4.67 px。</dd></div>
+                  <div><dt>推导 <span lang="en">Derived</span></dt><dd>经工程尺寸归一化，绘制间距设为 7 px。</dd></div>
+                  <div><dt>推断 <span lang="en">Inferred</span></dt><dd>把两色交界处的深色理解为局部叠印。</dd></div>
+                </dl>
+              </details>
+              <details>
+                <summary><code>DECISIONS.md</code><span>创作决策</span></summary>
+                <div class="style-file-content">
+                  <p>选用 Archivo 和 IBM Plex Mono，风格测试阶段保持静音。套印偏移和浅墨占比由各镜头的构图决定。</p>
+                </div>
+              </details>
+            </div>
+            <p class="style-kit-note"><strong>JavaScript 绘图组件</strong> 将色板、纸纹、网点、套印与运动时序写进可反复调用的函数。</p>
+          </div>
+
+          <div class="style-validation">
+            <h4>渲染、诊断与返修</h4>
+            <ol class="style-review-loop" aria-label="逐帧检查与返修流程">
+              <li><strong>Python 检查</strong><span>提取颜色与材质指标</span></li>
+              <li><strong><code>frame-check.json</code></strong><span>记录数值、通过状态与缺色</span></li>
+              <li><strong>Agent / 导演判读</strong><span>看并排画面，定位偏差原因</span></li>
+              <li><strong>定向修改后复测</strong><span>调整绘图参数，用同一参考重查</span></li>
+            </ol>
+
+            <div class="style-check" aria-labelledby="style-check-title">
+              <div class="style-check-header">
+                <h5 id="style-check-title">双墨孔版 · 风格帧实测</h5>
+                <span class="style-check-status">通过本次检查</span>
+              </div>
+              <figure class="style-check-figure">
+                <img src="assets/technology/style-frame-check.jpg" width="1920" height="480" loading="lazy"
+                  alt="左边是用青墨和珊瑚红绘制的风筝复现帧，右边三张参考帧使用相同色系描绘海面与落日">
+                <figcaption>风格复现帧（左）与三张参考帧 <a href="assets/technology/style-frame-check.jpg">查看原尺寸对照</a></figcaption>
+              </figure>
+              <dl class="style-check-metrics">
+                <div><dt>色板覆盖率</dt><dd>90.1% <small>门槛 ≥ 80%</small></dd></div>
+                <div><dt>色板外像素</dt><dd>1.7% <small>门槛 ≤ 5%</small></dd></div>
+                <div><dt>亮度分布距离</dt><dd>0.036 <small>门槛 ≤ 0.15</small></dd></div>
+              </dl>
+              <p class="style-check-note">整体通过后，报告仍标出缺失的浅青墨 <code>#99c2bb</code>。导演结合对照图判断是否调整浅墨面积，并在下轮复测。</p>
+              <details class="style-check-more">
+                <summary>查看材质检查与评测范围</summary>
+                <p>纸纹颗粒读数为 2.39，落在参考区间 2.25–6.37 内。暗角与边缘锐度也通过。此处为单帧风格检查，CSD 风格嵌入未测。</p>
+              </details>
+            </div>
+          </div>
+        </section>
       </div>
     </section>
 
@@ -300,15 +387,28 @@
         <div>
           <p class="eyebrow">Dream Mirror · 优化成片</p>
           <h3>剪映「视频生成」案例</h3>
-          <p class="seedance-description">新版跑步镜头将落脚点和草地锁定在同一套空间坐标里。完整成片 15.08 秒。</p>
+          <p class="seedance-description">最新版贯穿草地侧跑、转身和水下镜头，使用同一套可重绘的角色模型。完整成片 15.08 秒。</p>
           <button class="outline-action" type="button" id="open-seedance"><span class="play-icon" aria-hidden="true"></span> 播放官网原片</button>
         </div>
         <figure>
           <video id="seedance-grounded" controls playsinline preload="none" width="1000" height="562"
-            src="assets/seedance-grounded.mp4" poster="assets/seedance-grounded-poster.jpg"
-            aria-label="Dream Mirror「视频生成」优化成片"></video>
+            src="assets/seedance-identity.mp4" poster="assets/seedance-identity-poster.jpg"
+            aria-label="Dream Mirror「视频生成」人物 ID 优化成片"></video>
         </figure>
       </div>
+      <section id="seedance-identity" class="seedance-identity" aria-labelledby="seedance-id-title">
+        <h3 id="seedance-id-title">人物 ID 如何跨镜头保持</h3>
+        <div class="identity-points">
+          <div><strong>固定身份特征</strong><p>侧脸轮廓、鼻梁和下颌来自同一套三维头部网格。发束根部和服装基础色也随角色保存。</p></div>
+          <div><strong>逐镜调整状态</strong><p>每镜拟合人物的位置、大小、偏航和俯仰。风、水流和光照只改变当前帧的外观。</p></div>
+          <div><strong>按可见证据判断</strong><p>匹配原型只使用可见标志点，跨镜头检验候选。尺度太小、遮挡过重或候选接近时返回未知。</p></div>
+        </div>
+        <details class="evaluation">
+          <summary>人物指标与验证边界</summary>
+          <p>合成匹配使用四种候选和四个已知视角。48 组含遮挡和离群点的观测中，45 组判对，3 组弃权，0 组错配。实片以共享模板和人工视角锚点重绘。</p>
+          <p>在本片参考帧的相同头部区域，草地的 7 个头部框 RGB 误差由 88.67 降至 61.57，水下 4 个调参框由 35.73 升至 38.61。此指标同时受到光照和框内背景影响。</p>
+        </details>
+      </section>
       <details class="evaluation seedance-notes" id="ground-contact">
         <summary>跑步镜头的落脚约束</summary>
         <div class="method-workbench">
@@ -322,7 +422,7 @@
           </div>
           <figure class="motion-inspector">
             <div class="motion-screen">
-              <img id="motion-image" src="assets/motion/frame-77.jpg" width="696" height="392" loading="lazy"
+              <img id="motion-image" src="assets/motion/frame-77.jpg?v=character-identity" width="696" height="392" loading="lazy"
                 alt="复刻成片第 77 帧，叠加实际骨架和地面落脚锚点">
               <span id="motion-phase" class="motion-phase" aria-live="polite">支撑期</span>
             </div>
