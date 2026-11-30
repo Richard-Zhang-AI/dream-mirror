@@ -6,7 +6,7 @@
   <meta name="description" content="梦幻镜像 Dream Mirror 将参考视频重建为可编辑工程，支持逐镜对照与定向修订。">
   <meta name="theme-color" content="#f8f7fa">
   <title>Dream Mirror · 梦幻镜像</title>
-  <link rel="stylesheet" href="style.css?v=check-loop">
+  <link rel="stylesheet" href="style.css?v=check-evidence">
   <script defer src="assets/motion/frames.js"></script>
   <script defer src="app.js?v=seedance-three-way"></script>
 </head>
@@ -266,10 +266,77 @@
             <section class="style-step" id="style-check-start" tabindex="-1" aria-labelledby="style-check-start-title">
               <h5 id="style-check-start-title">四层检查 · 《First Light – A New Interpretation》第 3 轮</h5>
               <div class="style-check-layers" id="style-check-metrics" tabindex="-1">
-                <article><h6>单帧外观 <code>frame-check</code></h6><p>色板、亮度分布、纸纹、暗角和边缘。</p><strong>10 / 10 张抽检帧通过</strong></article>
-                <article><h6>场景构图 <code>scene-check</code></h6><p>对照参考的明暗块布局，识别相近构图。</p><strong>27 / 27 个样本为新构图</strong></article>
-                <article><h6>运动时序 <code>motion-check</code></h6><p>入场时长、缓动、隔帧节奏和转场。</p><strong class="style-check-warning">3 项通过 · 2 项失败 · 4 项未知 · 2 项提示</strong></article>
-                <article><h6>成片验收 <code>film check</code></h6><p>检查文字可读时长、片中黑帧和素材署名，并汇总风格检查。</p><strong class="style-check-warning">字卡、黑帧和素材子项通过 · 总验收未通过</strong></article>
+                <article>
+                  <h6>单帧外观 <code>frame-check</code></h6>
+                  <p>检查色板、亮度分布、纸纹、暗角和边缘。</p>
+                  <figure class="style-layer-media">
+                    <img src="assets/technology/risograph/check-frame.jpg" width="800" height="450" loading="lazy"
+                      alt="横渡镜头第 6.75 秒，深青色水面上有浅色网点带和一位游泳者">
+                    <figcaption>横渡 · 6.75 秒 · 实测抽检帧</figcaption>
+                  </figure>
+                  <dl class="style-layer-stats">
+                    <div><dt>色板覆盖率</dt><dd>95.8% <small>门槛 ≥ 80%</small></dd></div>
+                    <div><dt>亮度距离</dt><dd>0.119 <small>门槛 ≤ 0.15</small></dd></div>
+                    <div><dt>纸纹颗粒</dt><dd>4.63 <small>参考 2.25–6.37</small></dd></div>
+                  </dl>
+                  <strong>10 / 10 张抽检帧通过</strong>
+                </article>
+
+                <article>
+                  <h6>场景构图 <code>scene-check</code></h6>
+                  <p>对照明暗块的布局，找出最接近参考的样本。</p>
+                  <div class="style-layer-pair">
+                    <figure class="style-layer-media">
+                      <img src="assets/technology/risograph/check-scene-final.jpg" width="800" height="450" loading="lazy"
+                        alt="成片开场，斜向的弧形潮水把青色前景分隔为多层">
+                      <figcaption>成片 · 0.25 秒</figcaption>
+                    </figure>
+                    <figure class="style-layer-media">
+                      <img src="assets/technology/risograph/check-scene-reference.jpg" width="800" height="450" loading="lazy"
+                        alt="参考片的青色海面从一条水平线开始，其上是暖白色天空">
+                      <figcaption>最近参考 · 1.75 秒</figcaption>
+                    </figure>
+                  </div>
+                  <div class="style-scene-scale" aria-hidden="true"><span></span></div>
+                  <p class="style-layer-note">这对样本相似度最高，为 <b>0.463</b>。复核区从 0.55 开始，0.70 起判为复制构图。</p>
+                  <strong>27 / 27 个样本为新构图</strong>
+                </article>
+
+                <article>
+                  <h6>运动时序 <code>motion-check</code></h6>
+                  <p>对照入场时长、缓动、隔帧节奏和转场。</p>
+                  <ol class="style-shot-timeline" role="list" aria-label="13.5 秒成片的三个镜头">
+                    <li><b>晨景</b><span>0.00–4.25</span></li>
+                    <li><b>横渡</b><span>4.25–10.25</span></li>
+                    <li><b>字卡</b><span>10.25–13.50</span></li>
+                  </ol>
+                  <p class="style-layer-note">参考片为单镜。成片在 4.25 秒、10.25 秒各有一处硬切。</p>
+                  <figure class="style-layer-media">
+                    <a href="assets/technology/risograph/check-motion.jpg" aria-label="查看原尺寸的字卡运动跟踪带">
+                      <img src="assets/technology/risograph/check-motion.jpg" width="1920" height="180" loading="lazy"
+                        alt="六张连续的片名字卡画面，绿色轨迹框标出文字和下划线的运动">
+                    </a>
+                    <figcaption>字卡运动跟踪带 · 点图可放大</figcaption>
+                  </figure>
+                  <strong class="style-check-warning">3 项通过 · 2 项失败 · 4 项未知 · 2 项提示</strong>
+                </article>
+
+                <article>
+                  <h6>成片验收 <code>film check</code></h6>
+                  <p>检查字卡可读时长、片中黑帧与素材记录，并汇总风格检查。</p>
+                  <figure class="style-layer-media">
+                    <video controls playsinline preload="none" width="800" height="450"
+                      src="assets/technology/risograph/check-final.mp4" poster="assets/technology/risograph/check-film.jpg"
+                      aria-label="First Light – A New Interpretation 第 3 轮完整成片，无声"></video>
+                    <figcaption>第 3 轮完整成片 · 13.50 秒 · 324 帧 · 无声</figcaption>
+                  </figure>
+                  <dl class="style-layer-stats">
+                    <div><dt>字卡停留不足</dt><dd>0 项</dd></div>
+                    <div><dt>片中黑屏段</dt><dd>0 段</dd></div>
+                    <div><dt>素材署名检查</dt><dd>通过</dd></div>
+                  </dl>
+                  <strong class="style-check-warning">总验收未通过 · 缓动和转场仍有差异</strong>
+                </article>
               </div>
               <details class="style-check-more">
                 <summary>查看未通过的运动项</summary>
