@@ -91,25 +91,35 @@ motionScrub.addEventListener("pointerenter", () => {
   });
 }, { once: true });
 
-const diagnosticViews = {
-  reference: ["带观测噪声的合成参考，座垫为粉色。", "合成参考帧，粉色座垫、蓝色靠背和两条椅腿。"],
-  candidate: ["初稿只在座垫部件注入了颜色偏差。", "合成初稿，座垫呈灰紫色。"],
-  residual: ["金线是自适应残差区域，蓝框是固定 4×4 网格。", "椅子局部残差热图，金色边界包围座垫，蓝色框表示固定网格。"],
-  sources: ["绿色区域是可见图层 ID 4，映射到场景里的座垫。", "绘制来源图，座垫为绿色，靠背和椅腿使用其他颜色。"],
-  repaired: ["修订版由已接受的参数重渲染，座垫恢复粉色。", "修订后渲染，座垫色调与参考更接近。"],
+const revisions = {
+  character: {
+    time: "00:04.75 · 第 114 帧",
+    note: "人物主体不像。我们补齐三个视角的角色素材，把头脸、头发和耳机接入原有颈部姿势、相机和深度遮挡，再在原机位复测。",
+    alt: ["桌前镜头第 114 帧，替换角色前的版本", "桌前镜头第 114 帧，替换角色后的版本"],
+  },
+  hand: {
+    time: "00:12.42 · 第 298 帧",
+    note: "手势不自然。我们重做手掌和手指的连续网格，调整指腹落键的角度，让键帽随接触下沉。这一窗口的相似度从 0.622 升至 0.651。",
+    alt: ["按键镜头第 298 帧，手部细化前的版本", "按键镜头第 298 帧，指腹接触键帽的手部细化版"],
+  },
 };
-const diagnosticButtons = [...document.querySelectorAll("[data-diagnostic]")];
-const diagnosticImage = document.querySelector("#diagnostic-image");
-const diagnosticCaption = document.querySelector("#diagnostic-caption");
+const revisionButtons = [...document.querySelectorAll("[data-revision]")];
+const revisionTime = document.querySelector("#revision-time");
+const revisionNote = document.querySelector("#revision-note");
+const revisionFrames = ["before", "after"].map((side) => document.querySelector("#revision-" + side));
 
-diagnosticButtons.forEach((button) => {
+revisionButtons.forEach((button) => {
   button.addEventListener("click", () => {
-    const key = button.dataset.diagnostic;
-    const [caption, alt] = diagnosticViews[key];
-    diagnosticImage.src = "assets/technology/chair-" + key + ".png";
-    diagnosticImage.alt = alt;
-    diagnosticCaption.textContent = caption;
-    diagnosticButtons.forEach((control) => {
+    const key = button.dataset.revision;
+    const revision = revisions[key];
+    revisionTime.textContent = revision.time;
+    revisionNote.textContent = revision.note;
+    revisionFrames.forEach((frame, index) => {
+      const side = index === 0 ? "before" : "after";
+      frame.src = "assets/process/" + key + "-" + side + ".jpg";
+      frame.alt = revision.alt[index];
+    });
+    revisionButtons.forEach((control) => {
       control.setAttribute("aria-pressed", String(control === button));
     });
   });
