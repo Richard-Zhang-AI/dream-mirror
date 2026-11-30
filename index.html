@@ -6,7 +6,7 @@
   <meta name="description" content="梦幻镜像 Dream Mirror 将参考视频重建为可编辑工程，支持逐镜对照与定向修订。">
   <meta name="theme-color" content="#f8f7fa">
   <title>Dream Mirror · 梦幻镜像</title>
-  <link rel="stylesheet" href="style.css?v=seedance-three-way">
+  <link rel="stylesheet" href="style.css?v=check-loop">
   <script defer src="assets/motion/frames.js"></script>
   <script defer src="app.js?v=seedance-three-way"></script>
 </head>
@@ -250,60 +250,68 @@
           </div>
 
           <div class="style-validation" data-style-explorer>
-            <h4>渲染、诊断与返修</h4>
-            <ol class="style-review-loop" id="style-review-loop" data-style-nav role="list" aria-label="逐帧检查与返修流程" tabindex="-1">
-              <li><a href="#style-check-start"><strong>Python 帧检</strong><span>颜色与材质指标</span></a></li>
-              <li><a href="#style-report"><strong><code>frame-check.json</code></strong><span>数值、判定、缺色</span></a></li>
-              <li><a href="#style-review"><strong>导演判读</strong><span>并排对照 · 定位偏差</span></a></li>
-              <li><a href="#style-revise"><strong>定向修改</strong><span>更新 JavaScript 绘图参数</span></a></li>
+            <h4>检查、返修与回归验收</h4>
+            <p class="style-check-baseline"><strong>每轮固定</strong> · 同一参考、帧率、时间窗与门槛。保留上一版用于回归对照。</p>
+            <ol class="style-review-loop" id="style-review-loop" data-style-nav role="list" aria-label="完整检查与返修闭环" tabindex="-1">
+              <li><a href="#style-check-start"><strong>分层检查</strong><span>单帧 · 构图 · 运动 · 成片</span></a></li>
+              <li><a href="#style-report"><strong>汇总证据</strong><span>报告读数 · 时间码 · 版本对照</span></a></li>
+              <li><a href="#style-review"><strong>定位根因</strong><span>Agent 看证据 · 指向可改参数</span></a></li>
+              <li><a href="#style-revise"><strong>重渲与回归</strong><span>复测目标镜头 · 检查全片</span></a></li>
             </ol>
-            <p class="style-review-feedback"><span aria-hidden="true">↶</span> 用同一组参考<a href="#style-check-start">重新跑帧检</a></p>
+            <div class="style-review-feedback" role="group" aria-label="复测后如何处理">
+              <p><strong>目标改善且其余镜头无回退</strong><span>保留本轮改动，记录整片验收结果。</span></p>
+              <p><strong>未达标或出现回退</strong><span>继续修改或回退候选，<a href="#style-check-start">回到分层检查 <span aria-hidden="true">↶</span></a></span></p>
+            </div>
 
             <section class="style-step" id="style-check-start" tabindex="-1" aria-labelledby="style-check-start-title">
-              <div class="style-check-header">
-                <h5 id="style-check-start-title">Python 帧检 · 风筝风格帧</h5>
-                <span class="style-check-status">本次检查通过</span>
+              <h5 id="style-check-start-title">四层检查 · 《First Light – A New Interpretation》第 3 轮</h5>
+              <div class="style-check-layers" id="style-check-metrics" tabindex="-1">
+                <article><h6>单帧外观 <code>frame-check</code></h6><p>色板、亮度分布、纸纹、暗角和边缘。</p><strong>10 / 10 张抽检帧通过</strong></article>
+                <article><h6>场景构图 <code>scene-check</code></h6><p>对照参考的明暗块布局，识别相近构图。</p><strong>27 / 27 个样本为新构图</strong></article>
+                <article><h6>运动时序 <code>motion-check</code></h6><p>入场时长、缓动、隔帧节奏和转场。</p><strong class="style-check-warning">3 项通过 · 2 项失败 · 4 项未知 · 2 项提示</strong></article>
+                <article><h6>成片验收 <code>film check</code></h6><p>检查文字可读时长、片中黑帧和素材署名，并汇总风格检查。</p><strong class="style-check-warning">字卡、黑帧和素材子项通过 · 总验收未通过</strong></article>
               </div>
-              <p>把这张渲染帧的颜色与材质读数和参考门槛比较。</p>
-              <dl class="style-check-metrics" id="style-check-metrics" tabindex="-1">
-                <div><dt>色板覆盖率</dt><dd>90.1% <small>门槛 ≥ 80%</small></dd></div>
-                <div><dt>色板外像素</dt><dd>1.7% <small>门槛 ≤ 5%</small></dd></div>
-                <div><dt>亮度分布距离</dt><dd>0.036 <small>门槛 ≤ 0.15</small></dd></div>
-              </dl>
               <details class="style-check-more">
-                <summary>查看材质检查与评测范围</summary>
-                <p>纸纹颗粒读数为 2.39，落在参考区间 2.25–6.37 内。暗角与边缘锐度也通过。此处为单帧风格检查，CSD 风格嵌入未测。</p>
+                <summary>查看未通过的运动项</summary>
+                <p>入场时长测得 1.646 秒，参考为 1.677 秒，此项通过。线性缓动占比与参考不同。参考只有一镜，成片为切到横渡和标题保留了两处硬切，转场项也失败。没有足够可读事件的项目保留为未知。</p>
               </details>
             </section>
 
             <section class="style-step" id="style-report" tabindex="-1" aria-labelledby="style-report-title">
-              <h5 id="style-report-title">检查报告 · <code>frame-check.json</code></h5>
-              <p>样片通过整体检查，报告仍把缺失的浅青墨列为复查项。</p>
-              <figure class="style-code">
-                <figcaption>风筝风格帧报告摘录</figcaption>
-                <pre><code>{
+              <h5 id="style-report-title">汇总证据 · 同一时间窗对照两版</h5>
+              <p>报告标出异常读数、时间码和对应帧。<code>compare</code> 测量版本间的差异，定位改动影响了哪些镜头。</p>
+              <figure class="style-check-figure style-window-figure">
+                <img src="assets/technology/risograph/round-1-windows.jpg" width="1920" height="540" loading="lazy"
+                  alt="草稿与第 1 轮画面按晨景、横渡和标题三个窗口并排对照，晨景前景青墨变化明显">
+                <figcaption>草稿 → 第 1 轮 · 晨景发生变化，横渡与标题的对照分均为 1.000。</figcaption>
+              </figure>
+              <details class="style-check-more">
+                <summary>查看风筝试样的 <code>frame-check.json</code> 摘录</summary>
+                <figure class="style-code">
+                  <pre><code>{
   "pass": true,
   "coverage": 0.901,
   "off_palette": 0.017,
   "lightness_emd": 0.036,
   "missing_colours": ["#99c2bb"]
 }</code></pre>
-              </figure>
+                </figure>
+              </details>
             </section>
 
             <section class="style-step" id="style-review" tabindex="-1" aria-labelledby="style-review-title">
-              <h5 id="style-review-title">导演判读 · 从缺色读数到画面</h5>
-              <p>拿报告标出的浅青墨去看参考帧里的浅色网点带，再判断成片的层次是否需要补强。</p>
-              <figure class="style-check-figure">
-                <img src="assets/technology/style-frame-check.jpg" width="1920" height="480" loading="lazy"
-                  alt="风筝试作与三张参考帧并排。参考帧上沿可见浅青网点带。">
-                <figcaption><span class="style-swatch-label"><i aria-hidden="true"></i> 缺色 <code>#99c2bb</code></span><a href="assets/technology/style-frame-check.jpg">查看原尺寸对照</a></figcaption>
-              </figure>
+              <h5 id="style-review-title">定位根因 · 晨景的青墨为什么偏暗</h5>
+              <p>Agent 用第 0.75 秒的报告和画面回查绘图逻辑，把异常落实到可改的参数。</p>
+              <ol class="style-check-chain" role="list" aria-label="从指标定位到源码修改">
+                <li><strong>读数</strong><span>色板覆盖率 49.8%，报告标记青墨缺失。</span></li>
+                <li><strong>查源码</strong><span>两层青墨在前景大面积相乘，颜色变暗。</span></li>
+                <li><strong>限定修改</strong><span>在两层墨下分别留纸底，缩小叠印区。</span></li>
+              </ol>
             </section>
 
             <section class="style-step" id="style-revise" tabindex="-1" aria-labelledby="style-revise-title">
-              <h5 id="style-revise-title">定向修改 · 晨景的同帧复测</h5>
-              <p>在同一风格的晨景成片中，把大面积相乘的两层青墨分开印制，只保留局部叠印，再对齐到 0.75 秒复测。</p>
+              <h5 id="style-revise-title">重渲与回归 · 先验目标，再查其余镜头</h5>
+              <p>修改 JavaScript 后渲染整片。第 1 轮复测晨景第 0.75 秒，并对比上一版的横渡与标题窗口。</p>
               <div class="style-demo-grid style-repair-pair">
                 <figure>
                   <img src="assets/technology/risograph/dawn-before.jpg" width="800" height="450" loading="lazy"
@@ -316,7 +324,17 @@
                   <figcaption><strong>返修后</strong> · 色板覆盖率 100%</figcaption>
                 </figure>
               </div>
-              <p class="style-demo-note">两帧沿用同一组参考。色板外像素从 <strong>3.3% 降至 1.3%</strong>。</p>
+              <p class="style-demo-note">晨景色板外像素从 <strong>3.3% 降至 1.3%</strong>。横渡与标题窗口未测出变化，因此保留本轮改动。</p>
+              <div class="style-review-rounds">
+                <h6>同一组 10 张抽检帧 · 各轮通过数</h6>
+                <dl>
+                  <div><dt>草稿</dt><dd>0 / 10</dd></div>
+                  <div><dt>第 1 轮 · 晨景</dt><dd>3 / 10</dd></div>
+                  <div><dt>第 2 轮 · 横渡</dt><dd>3 / 10</dd></div>
+                  <div><dt>第 3 轮 · 纸纹与标题</dt><dd>10 / 10</dd></div>
+                </dl>
+                <p>第 2 轮改善人物和尾迹，颗粒仍偏强。第 3 轮修正颗粒和标题色层，整片仍有 <a href="#style-check-start">两项运动检查未通过</a>。</p>
+              </div>
             </section>
             <a class="style-step-return" href="#style-review-loop">返回返修流程 <span aria-hidden="true">↑</span></a>
           </div>
