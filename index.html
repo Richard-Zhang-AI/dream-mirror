@@ -6,9 +6,9 @@
   <meta name="description" content="梦幻镜像 Dream Mirror 将参考视频重建为可编辑工程，支持逐镜对照与定向修订。">
   <meta name="theme-color" content="#f8f7fa">
   <title>Dream Mirror · 梦幻镜像</title>
-  <link rel="stylesheet" href="style.css?v=visual-workflow">
+  <link rel="stylesheet" href="style.css?v=frame-by-frame">
   <script defer src="assets/motion/frames.js"></script>
-  <script defer src="app.js?v=production-workflow"></script>
+  <script defer src="app.js?v=frame-by-frame"></script>
 </head>
 <body>
   <header class="header" id="top">
@@ -53,7 +53,7 @@
         <figure class="process-map" aria-label="豆包 × 剪映复刻流程图">
           <ol class="process-steps">
             <li id="process-capture">
-              <h3>拆原片</h3>
+              <h3><a href="#workflow-breakdown">拆原片</a></h3>
               <div class="process-visual process-filmstrip" aria-label="原片的三张分镜帧">
                 <div><img src="assets/process/reference-desk.jpg" width="216" height="378" loading="lazy" alt="桌前角色"><time datetime="PT4.75S">04.75</time></div>
                 <div><img src="assets/process/reference-key.jpg" width="216" height="378" loading="lazy" alt="指尖落键"><time datetime="PT12.4167S">12.42</time></div>
@@ -63,7 +63,7 @@
               <p class="process-output">产出 <strong>分镜与时间码</strong></p>
             </li>
             <li id="scene-model">
-              <h3>搭建可编辑镜头</h3>
+              <h3><a href="#workflow-render">搭建可编辑镜头</a></h3>
               <div class="process-visual process-scene">
                 <img src="assets/process/character-before.jpg" width="800" height="450" loading="lazy" alt="重建的桌前镜头，标出角色、手和笔记本三个可编辑对象">
                 <span class="scene-tag scene-role">角色</span>
@@ -74,7 +74,7 @@
               <p class="process-output">产出 <strong>初版成片与场景工程</strong></p>
             </li>
             <li id="pixel-attribution">
-              <h3>对照找差异</h3>
+              <h3><a href="#workflow-diagnosis">对照找差异</a></h3>
               <div class="process-visual process-pair" aria-label="第 298 帧的按键局部对照">
                 <div><img src="assets/process/reference-key-review.jpg" width="260" height="294" loading="lazy" alt="官网原片指腹已触及键帽"><span>原片</span></div>
                 <div><img src="assets/process/character-key-review.jpg" width="260" height="294" loading="lazy" alt="手部返修前，指尖与键帽仍有间隙"><span>返修前</span></div>
@@ -83,7 +83,7 @@
               <p class="process-output">产出 <strong>带时间码的修改清单</strong></p>
             </li>
             <li id="validation-loop">
-              <h3>按反馈返修并复测</h3>
+              <h3><a href="#workflow-retest">按反馈返修并复测</a></h3>
               <div class="process-visual process-reviewed">
                 <img src="assets/process/hand-after.jpg" width="800" height="450" loading="lazy" alt="手部细化后的第 298 帧，手指按下键帽">
                 <span>第 298 帧 · 返修后</span>
@@ -96,6 +96,102 @@
             <span>复测还有偏差 <span class="feedback-arrow" aria-hidden="true">→</span> 回到同帧对照，进入下一轮返修</span>
           </figcaption>
         </figure>
+
+        <section class="workflow-detail" id="workflow-detail" aria-labelledby="workflow-detail-title">
+          <header class="workflow-detail-header">
+            <h3 id="workflow-detail-title">复刻一个 9 帧的按键镜头</h3>
+            <p>同一段微距跟到底。分镜表决定镜头何时切入，场景工程决定能改什么，同帧对照决定下一轮改哪里。</p>
+          </header>
+
+          <article class="workflow-row" id="workflow-breakdown">
+            <div class="workflow-copy">
+              <p class="eyebrow">拆解原片</p>
+              <h4>把切镜和动作落到不同的帧</h4>
+              <p>先按 24 fps 对齐片头，用整数帧写下每个镜头的起止。再记录镜头内必须对齐的事件，例如指腹触键。这样相机切换和动作发生时刻可以分别调整。</p>
+              <p><strong>按键近景。</strong>第 294 帧切入，第 298 帧能看见指腹触及键帽，第 303 帧切向剪辑轨道。返修以这三个时间点作为对照。</p>
+            </div>
+            <div class="workflow-evidence">
+              <table class="workflow-table">
+                <caption>分镜表节选</caption>
+                <thead><tr><th scope="col">帧区间</th><th scope="col">镜头</th><th scope="col">对齐点</th></tr></thead>
+                <tbody>
+                  <tr><td>96–143</td><td>桌前近景</td><td>抬腕、停顿</td></tr>
+                  <tr><td>256–293</td><td>输入提示词</td><td>高亮文字出现</td></tr>
+                  <tr class="workflow-key-row"><td>294–302</td><td>按键微距</td><td>第 298 帧触键</td></tr>
+                  <tr><td>303–351</td><td>轨道拼接</td><td>素材块逐个滑入</td></tr>
+                </tbody>
+              </table>
+              <p class="workflow-footnote">帧号从 0 开始。区间包含首尾两帧。</p>
+            </div>
+          </article>
+
+          <article class="workflow-row" id="workflow-render">
+            <div class="workflow-copy">
+              <p class="eyebrow">搭建可编辑镜头</p>
+              <h4>由同一帧号驱动相机、场景和动作</h4>
+              <p>渲染入口按绝对时间选择镜头，分别求出相机位置、指尖姿态和键帽位置，再进行深度遮挡、景深等处理。跳到某一帧就能重绘该帧，可直接对着参考修改。</p>
+              <p><strong>按键近景。</strong>相机使用 44° 视场角，焦点放在按键附近。指尖和目标键帽是独立的三维对象。改手势时，可以在同一个机位核对接触点。</p>
+            </div>
+            <div class="workflow-evidence render-example">
+              <p class="workflow-evidence-title">第 298 帧如何生成</p>
+              <ol class="frame-build" aria-label="第 298 帧的渲染步骤">
+                <li><span>全片时间</span><strong>298 ÷ 24 ≈ 12.42 秒</strong></li>
+                <li><span>镜头内进度</span><strong>(298 − 294) ÷ 9 = 4/9</strong></li>
+                <li><span>计算画面</span><strong>相机推进 · 指尖动作 · 键帽位移</strong></li>
+              </ol>
+              <p class="workflow-footnote">相机用镜头内进度插值，手部与键帽按同一全片帧号取动作关键值。</p>
+            </div>
+          </article>
+
+          <article class="workflow-row" id="workflow-diagnosis">
+            <div class="workflow-copy">
+              <p class="eyebrow">找差异</p>
+              <h4>逐窗找问题，逐帧确认改哪里</h4>
+              <p>先在固定的 14 个镜头窗口中找结构、细节和运动的偏差，再回看对应时间码。按键窗口的修订前速度比为 1.61。这个读数指向节奏偏快，具体怎么改，要回到第 298 帧看指腹和键帽是否已经接触。</p>
+              <p><strong>修改单。</strong>把「手势不自然」落成两项可验收的修改：调整指腹落键角度，以及把键帽下沉绑到接触时刻。</p>
+            </div>
+            <div class="workflow-evidence">
+              <table class="workflow-table">
+                <caption>按键窗口 · 12.250–12.625 秒</caption>
+                <thead><tr><th scope="col">诊断指标</th><th scope="col">返修前</th><th scope="col">返修后</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">速度比 <small>参考为 1</small></th><td>1.61</td><td>1.44</td></tr>
+                  <tr><th scope="row">亮度差</th><td>20.7</td><td>7.4</td></tr>
+                  <tr><th scope="row">运动方向一致度</th><td>0.28</td><td>0.21</td></tr>
+                  <tr class="workflow-key-row"><th scope="row">综合相似度</th><td>0.622</td><td>0.651</td></tr>
+                </tbody>
+              </table>
+              <p class="workflow-footnote">综合分使用结构、细节、运动方向和速度。亮度差按 0–255 灰度级单列诊断。</p>
+            </div>
+          </article>
+
+          <article class="workflow-row" id="workflow-retest">
+            <div class="workflow-copy">
+              <p class="eyebrow">返修与复测</p>
+              <h4>让接触时序驱动指尖和键帽</h4>
+              <p>第 296 帧仍在下落。到第 298 帧，代码将指尖定位到同一键帽的接触位置，并开始压键。键帽高度由归一化压键量控制，指尖位置随同一个键帽坐标更新。第 299 帧达到设定的最大按压行程。</p>
+              <p><strong>验收。</strong>逐帧回看接触，再复测全片 14 个窗口。按键窗口分数上升，全片均值从 0.569 降到 0.558，桌前近景也退步。工程保留各版本，供下一轮按镜头继续修。</p>
+            </div>
+            <div class="workflow-evidence press-evidence">
+              <p class="workflow-evidence-title">返修后 · 实际成片帧</p>
+              <div class="press-sequence">
+                <figure>
+                  <img src="assets/process/press-frame-296.jpg" width="432" height="297" loading="lazy" alt="第 296 帧，指尖还在键帽上方">
+                  <figcaption><strong>第 296 帧</strong><span>接近 · 0% 压键</span></figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/process/press-frame-298.jpg" width="432" height="297" loading="lazy" alt="第 298 帧，指腹接触键帽">
+                  <figcaption><strong>第 298 帧</strong><span>触键 · 81% 压键</span></figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/process/press-frame-299.jpg" width="432" height="297" loading="lazy" alt="第 299 帧，键帽达到最大设定下沉量">
+                  <figcaption><strong>第 299 帧</strong><span>压到底 · 100%</span></figcaption>
+                </figure>
+              </div>
+              <p class="workflow-footnote">百分比是工程中的归一化动作参数。</p>
+            </div>
+          </article>
+        </section>
 
         <section class="revision-story" aria-labelledby="revision-story-title">
           <div class="revision-heading">
@@ -252,7 +348,7 @@
       </details>
       <details class="evaluation">
         <summary>评估口径</summary>
-        <p>豆包案例沿用相同的 14 个时间窗口与 Moodreel 对比工具，综合衡量构图、细节和运动。手部细化版在按键微距上得分更高，桌前近景则从 0.526 降至 0.412。数值来自单片内部实验。</p>
+        <p>豆包案例沿用相同的 14 个时间窗口与 Moodreel 对比工具，综合衡量亮度结构、细节和运动。手部细化版在按键微距上得分更高，桌前近景则从 0.526 降至 0.412。数值来自单片内部实验。</p>
       </details>
     </section>
 
