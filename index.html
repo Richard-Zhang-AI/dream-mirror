@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="梦幻镜像 Dream Mirror 将参考视频重建为可编辑工程，支持逐镜对照与定向修订。">
+  <meta name="theme-color" content="#f8f7fa">
+  <title>Dream Mirror · 梦幻镜像</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="assets/motion/frames.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="header" id="top">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i></span><span>Dream Mirror</span></a>
+      <nav aria-label="页面导航">
+        <a href="#method">技术</a>
+        <a href="#demo">演示</a>
+        <a href="#performance">实测</a>
+      </nav>
+      <span class="header-name">梦幻镜像</span>
+    </div>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="eyebrow">梦幻镜像 <span aria-hidden="true"></span> 视频重建技术</p>
+        <h1 id="hero-title">Dream <em>Mirror</em></h1>
+        <p class="hero-tagline">从参考视频到可编辑工程</p>
+        <p class="hero-description">把画面偏差定位到具体镜头、绘制对象和可调参数。每次修订都能重渲染、复测与回退。</p>
+        <div class="hero-actions">
+          <a class="primary-action" href="#demo"><span class="play-icon" aria-hidden="true"></span> 观看同步对照</a>
+          <a class="secondary-action" href="#method">查看技术</a>
+        </div>
+      </div>
+      <figure class="hero-frame">
+        <img src="assets/character.jpg" width="1348" height="836" fetchpriority="high" alt="Dream Mirror 复刻的戴耳机角色坐在电脑前，抬手准备操作">
+        <figcaption><span>豆包 × 剪映复刻</span><time datetime="PT4.75S">00:04.75</time></figcaption>
+      </figure>
+    </section>
+
+    <section class="method-section" id="method" aria-labelledby="method-title">
+      <div class="wrap">
+        <div class="section-intro">
+          <div>
+            <p class="eyebrow">技术架构</p>
+            <h2 id="method-title">从画面差异到定向修订</h2>
+          </div>
+          <p>每个镜头保留可编辑的角色、相机、场景和图层。测量结果可以直接指向下一次修改。</p>
+        </div>
+        <ol class="method-steps" role="list">
+          <li><h3>逐帧定位偏差</h3><p>对齐镜头，在 Lab 色彩空间计算局部残差，圈出差异集中的区域。</p></li>
+          <li><h3>追溯绘制来源</h3><p>将差异区叠到可见图层 ID，映射到已登记的对象及可调参数。</p></li>
+          <li><h3>局部重渲染</h3><p>按镜头生成修订候选，在留出帧复测。指标退步时保留上一版。</p></li>
+        </ol>
+        <div class="method-workbench">
+          <div class="workbench-copy">
+            <p class="eyebrow">运动约束 · 实际渲染</p>
+            <h3>把支撑脚锁在地面上</h3>
+            <p>近景草地和人物共用一个相机。固定骨长的逆运动学让膝和踝跟随地面锚点，前景草叶按深度遮挡。</p>
+            <p class="workbench-example">逐帧拖动。支撑期内，锚点在画面中的位置随镜头移动，下面的世界坐标保持不变。</p>
+            <div class="foot-readout">
+              <span>地面锚点 <span>（X, Z）</span></span>
+              <output id="motion-anchor" for="motion-scrub">196.00, 59.92</output>
+            </div>
+          </div>
+          <figure class="motion-inspector">
+            <div class="motion-screen">
+              <img id="motion-image" src="assets/motion/frame-77.jpg" width="696" height="392" loading="lazy"
+                alt="复刻成片第 77 帧，叠加实际骨架和地面落脚锚点">
+              <span id="motion-phase" class="motion-phase" aria-live="polite">支撑期</span>
+            </div>
+            <figcaption>
+              <label for="motion-scrub">帧</label>
+              <input id="motion-scrub" type="range" min="75" max="82" value="77" step="1" aria-label="查看第 75 至 82 帧">
+              <output id="motion-frame" for="motion-scrub">77</output>
+            </figcaption>
+          </figure>
+        </div>
+        <dl class="engineering-metrics" aria-label="工程验证">
+          <div>
+            <dt>差异区域定位</dt>
+            <dd>0.178 <span aria-label="提升至">→</span> <strong>0.647</strong></dd>
+            <dd>48 段留出合成视频的区域 IoU</dd>
+          </div>
+          <div>
+            <dt>支撑脚接触校验</dt>
+            <dd><strong>493</strong> <small>个触地采样</small></dd>
+            <dd>模型内支撑期漂移低于浮点数值容差</dd>
+          </div>
+          <div>
+            <dt>源码重渲染</dt>
+            <dd><strong>362</strong> <small>帧</small></dd>
+            <dd>同一环境重渲染，MP4 字节一致</dd>
+          </div>
+        </dl>
+        <details class="evaluation">
+          <summary>工程指标口径</summary>
+          <p>区域 IoU 比较固定 4×4 网格与自适应残差区域，基于 48 段带已知错误掩膜的留出合成片段。接触校验针对近似平面上的模型坐标，检查足底重投影、骨长与触地漂移。实拍镜头的视觉相似度和运动误差单独评估。</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="demo-section" id="demo" aria-labelledby="demo-title">
+      <div class="wrap">
+        <div class="section-intro demo-intro">
+          <div>
+            <p class="eyebrow">案例演示</p>
+            <h2 id="demo-title">豆包 × 剪映</h2>
+          </div>
+          <p>复刻剪映官网的首屏短片。同步查看角色换入和手势细化，也可以直接跳到按键接触。</p>
+        </div>
+        <div class="demo-top">
+          <div class="view-controls" role="group" aria-label="对照版本">
+            <button type="button" data-view="reference" aria-pressed="true">官网对照</button>
+            <button type="button" data-view="iterations" aria-pressed="false">修订前后</button>
+          </div>
+          <span class="media-meta">29.67 秒 <span>·</span> 24 fps <span>·</span> 712 帧</span>
+        </div>
+        <div class="screen">
+          <div class="screen-labels">
+            <span id="left-label">剪映官网参考</span>
+            <span><i aria-hidden="true"></i> Dream Mirror · 手部细化版</span>
+          </div>
+          <video id="comparison" controls playsinline preload="none" poster="assets/reference-poster.jpg" src="assets/doubao-reference.mp4" aria-label="剪映官网参考与 Dream Mirror 手部细化版同步对照"></video>
+        </div>
+        <p class="video-error" id="video-error" role="status" hidden>播放器暂时无法加载。<a id="download-video" href="assets/doubao-reference.mp4">打开对照视频</a></p>
+        <div class="chapters" role="group" aria-label="跳到关键镜头">
+          <span>关键镜头</span>
+          <button type="button" data-time="4.75"><time datetime="PT4.75S">00:04</time> 桌前手势</button>
+          <button type="button" data-time="12.4167"><time datetime="PT12.4167S">00:12</time> 指尖落键</button>
+          <button type="button" data-time="24.5"><time datetime="PT24.5S">00:24</time> 手伸向镜头</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="performance-section wrap" id="performance" aria-labelledby="performance-title">
+      <div class="section-intro">
+        <div>
+          <p class="eyebrow">同帧评估</p>
+          <h2 id="performance-title">修订效果</h2>
+        </div>
+        <p>以同一官网原片为参考，追踪四个阶段的表现，同时查看局部修改有没有改善目标镜头。</p>
+      </div>
+      <div class="results">
+        <article class="chart-card" aria-labelledby="chart-title">
+          <div class="chart-head">
+            <h3 id="chart-title">豆包案例 · 全片相似度</h3>
+            <span>14 个镜头窗口均值</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span>初版复刻</span><span class="track"><span style="--score:50.1%"></span></span><strong>0.501</strong></div>
+            <div class="bar-row"><span>镜头优化</span><span class="track"><span style="--score:57.2%"></span></span><strong>0.572</strong></div>
+            <div class="bar-row"><span>角色换入</span><span class="track"><span style="--score:56.9%"></span></span><strong>0.569</strong></div>
+            <div class="bar-row final"><span>手部细化</span><span class="track"><span style="--score:55.8%"></span></span><strong>0.558</strong></div>
+          </div>
+          <p class="chart-note">Moodreel 综合评分，0–1，越高越接近参考。</p>
+        </article>
+        <article class="stat-card">
+          <p class="eyebrow">豆包案例 · 按键微距</p>
+          <div class="stat-value"><span>0.355</span><span class="stat-arrow" aria-label="提升至">→</span><strong>0.651</strong></div>
+          <p>初版到手部细化版。指尖落下时，键帽随接触同步下沉。</p>
+        </article>
+      </div>
+      <div class="secondary-result seedance-result" id="seedance">
+        <div>
+          <p class="eyebrow">Dream Mirror · 优化成片</p>
+          <h3>剪映「视频生成」案例</h3>
+          <p class="seedance-description">新版跑步镜头将落脚点和草地锁定在同一套空间坐标里。完整成片 15.08 秒。</p>
+          <button class="outline-action" type="button" id="open-seedance"><span class="play-icon" aria-hidden="true"></span> 播放官网原片</button>
+        </div>
+        <figure>
+          <video id="seedance-grounded" controls playsinline preload="none" width="1000" height="562"
+            src="assets/seedance-grounded.mp4" poster="assets/seedance-grounded-poster.jpg"
+            aria-label="Dream Mirror「视频生成」优化成片"></video>
+        </figure>
+      </div>
+      <details class="evaluation">
+        <summary>评估口径</summary>
+        <p>豆包案例沿用相同的 14 个时间窗口与 Moodreel 对比工具，综合衡量构图、细节和运动。手部细化版在按键微距上得分更高，桌前近景则从 0.526 降至 0.412。数值来自单片内部实验。</p>
+      </details>
+    </section>
+
+  </main>
+  <footer class="wrap footer">
+    <a class="wordmark" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i></span><span>Dream Mirror</span></a>
+    <p>复刻研究案例，参考素材来自<a href="https://www.jianying.com/" target="_blank" rel="noopener noreferrer">剪映官网</a>。</p>
+  </footer>
+  <dialog id="seedance-dialog" aria-labelledby="seedance-title">
+    <div class="dialog-head">
+      <h2 id="seedance-title">剪映「视频生成」官网原片</h2>
+      <form method="dialog"><button aria-label="关闭原片" type="submit" autofocus>×</button></form>
+    </div>
+    <video id="seedance-video" controls playsinline preload="none" poster="assets/seedance-poster.jpg" aria-label="剪映官网「视频生成」原片"></video>
+  </dialog>
+</body>
+</html>
