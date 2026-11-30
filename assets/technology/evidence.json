@@ -1,0 +1,200 @@
+{
+  "synthetic_diagnostic": {
+    "scene": "chair",
+    "seed": 101,
+    "frame_zero_based": 19,
+    "fps": 12,
+    "target_draw_id": 4,
+    "draw_ids": {
+      "1": "leg-left",
+      "2": "leg-right",
+      "3": "back",
+      "4": "seat"
+    },
+    "iou": {
+      "grid_4x4": 0.17738359201773837,
+      "adaptive_residual": 0.8533916849015317
+    },
+    "source_ranking": [
+      [
+        4,
+        14753.254551887512
+      ],
+      [
+        3,
+        277.58603954315186
+      ],
+      [
+        2,
+        52.5488805770874
+      ],
+      [
+        1,
+        51.35470104217529
+      ]
+    ],
+    "recorded_repair_rounds": [
+      {
+        "round": 1,
+        "source": 4,
+        "proposal": 2,
+        "fit_mae": 2.1049728393554688,
+        "heldout_mae": 0.2424355000257492,
+        "params": {
+          "4": [
+            -12,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "round": 2,
+        "source": 4,
+        "proposal": 2,
+        "fit_mae": 1.9613819122314453,
+        "heldout_mae": 0.161799356341362,
+        "params": {
+          "4": [
+            8,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "round": 3,
+        "source": 1,
+        "proposal": 0,
+        "fit_mae": 1.9613819122314453,
+        "heldout_mae": 0.161799356341362,
+        "params": {
+          "4": [
+            8,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "heldout_mae_before": 0.6464564800262451,
+    "heldout_mae_after": 0.161799356341362
+  },
+  "synthetic_localization_benchmark": {
+    "heldout_clips": 48,
+    "eligible_diagnostic_frames": 286,
+    "iou_4x4": {
+      "mean": 0.17791027489404987,
+      "ci95": [
+        0.16615138912484656,
+        0.19007856413570487
+      ],
+      "seed_clusters": 8
+    },
+    "iou_adaptive": {
+      "mean": 0.6474213657823662,
+      "ci95": [
+        0.6002859813140489,
+        0.6854469470872073
+      ],
+      "seed_clusters": 8
+    }
+  },
+  "transparency_fixture": {
+    "testedFrames": 5,
+    "fixtures": [
+      "native Canvas 2D opaque and transparent fills",
+      "nested clip + transform",
+      "overlapping bounding boxes",
+      "unhandled multiply blend is unknown"
+    ],
+    "engine": "Chrome/158.0.8127.37",
+    "formula": "front-to-back Porter-Duff source-over transmission, independent coverage per tagged callback",
+    "validation": "compare expected linear-channel response to independent +48 red source perturbations on supported pixels",
+    "frames": [
+      {
+        "frame": 0,
+        "seconds": 0,
+        "rgbaDifferences": 0,
+        "mixedKnownPixels": 3048,
+        "unknownPixels": 672,
+        "measuredChannelSamples": 83328,
+        "meanContributionErrorRedLevels": 0.03500514745746555,
+        "maxContributionErrorRedLevels": 1.5314417531718583
+      },
+      {
+        "frame": 7,
+        "seconds": 0.5833333333333334,
+        "rgbaDifferences": 0,
+        "mixedKnownPixels": 3184,
+        "unknownPixels": 672,
+        "measuredChannelSamples": 83328,
+        "meanContributionErrorRedLevels": 0.036815462348760764,
+        "maxContributionErrorRedLevels": 1.531257208765858
+      },
+      {
+        "frame": 19,
+        "seconds": 1.5833333333333333,
+        "rgbaDifferences": 0,
+        "mixedKnownPixels": 3257,
+        "unknownPixels": 672,
+        "measuredChannelSamples": 83328,
+        "meanContributionErrorRedLevels": 0.037597130645428224,
+        "maxContributionErrorRedLevels": 1.5314417531718583
+      },
+      {
+        "frame": 29,
+        "seconds": 2.4166666666666665,
+        "rgbaDifferences": 0,
+        "mixedKnownPixels": 3233,
+        "unknownPixels": 672,
+        "measuredChannelSamples": 83328,
+        "meanContributionErrorRedLevels": 0.037847433723649036,
+        "maxContributionErrorRedLevels": 1.889042675893883
+      },
+      {
+        "frame": 41,
+        "seconds": 3.4166666666666665,
+        "rgbaDifferences": 0,
+        "mixedKnownPixels": 3207,
+        "unknownPixels": 672,
+        "measuredChannelSamples": 83328,
+        "meanContributionErrorRedLevels": 0.03720918166444456,
+        "maxContributionErrorRedLevels": 1.531257208765858
+      }
+    ]
+  },
+  "foot_contact_validation": {
+    "firstFrame": 54,
+    "endFrameExclusive": 140,
+    "samplesPerFrame": 8,
+    "poses": 688,
+    "plantedSamples": 493,
+    "independentStances": 13,
+    "maxContactReprojectionErrorPx": 1.1368683772161603e-13,
+    "maxPlantedFootDriftWorldUnits": 4.602649920770331e-13,
+    "maxLegLengthErrorWorldUnits": 2.842170943040401e-14,
+    "unreachableTargets": 0
+  },
+  "running_shot_measurements": {
+    "running_frames_inclusive": [
+      57,
+      94
+    ],
+    "rgb_frame_pairs": 38,
+    "within_shot_flow_pairs": 37,
+    "previous_remake": {
+      "rgb_mae_0_255": 42.32108750078042,
+      "frame_flow_epe_pixel_per_frame": 5.653749942779541
+    },
+    "revised_remake": {
+      "rgb_mae_0_255": 41.1217180183555,
+      "frame_flow_epe_pixel_per_frame": 5.781877040863037
+    }
+  },
+  "procedural_film_rerender": {
+    "frames": 362,
+    "identical_mp4_same_environment": true,
+    "sha256": "ea6f34a73cbaff21fbc2c9b26a3e53adeca91ff9cbd8d34645d1f5912d4d9816"
+  }
+}

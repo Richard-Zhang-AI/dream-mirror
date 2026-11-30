@@ -6,9 +6,9 @@
   <meta name="description" content="梦幻镜像 Dream Mirror 将参考视频重建为可编辑工程，支持逐镜对照与定向修订。">
   <meta name="theme-color" content="#f8f7fa">
   <title>Dream Mirror · 梦幻镜像</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=technical-detail">
   <script defer src="assets/motion/frames.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v=technical-detail"></script>
 </head>
 <body>
   <header class="header" id="top">
@@ -45,21 +45,78 @@
         <div class="section-intro">
           <div>
             <p class="eyebrow">技术架构</p>
-            <h2 id="method-title">从画面差异到定向修订</h2>
+            <h2 id="method-title">可编辑的视频重建</h2>
           </div>
-          <p>每个镜头保留可编辑的角色、相机、场景和图层。测量结果可以直接指向下一次修改。</p>
+          <p>Dream Mirror 先把镜头建成可重放的场景，再用像素差异和绘制来源提出定向修订。每次修改都有可检查的参数、画面和验收结果。</p>
         </div>
-        <ol class="method-steps" role="list">
-          <li><h3>逐帧定位偏差</h3><p>对齐镜头，在 Lab 色彩空间计算局部残差，圈出差异集中的区域。</p></li>
-          <li><h3>追溯绘制来源</h3><p>将差异区叠到可见图层 ID，映射到已登记的对象及可调参数。</p></li>
-          <li><h3>局部重渲染</h3><p>按镜头生成修订候选，在留出帧复测。指标退步时保留上一版。</p></li>
-        </ol>
+        <nav class="method-index" aria-label="技术章节">
+          <a href="#scene-model">场景表示</a>
+          <a href="#pixel-attribution">像素归因</a>
+          <a href="#ground-contact">运动约束</a>
+          <a href="#validation-loop">验证与回退</a>
+        </nav>
+
+        <section class="technical-section" id="scene-model" aria-labelledby="scene-model-title">
+          <div class="technical-heading">
+            <p class="eyebrow">场景表示</p>
+            <h3 id="scene-model-title">把镜头拆成可重放的绘制对象</h3>
+            <p>初稿由创作者或 Agent 对照原片编排镜头、时间和动作。运行时按绝对时间求相机与对象状态，再合成成片。编辑针对场景参数，参考帧用来对齐和测量。</p>
+          </div>
+          <ol class="render-pipeline">
+            <li><h4>时间轴与镜头</h4><p>记录转场帧、机位和关键动作，为参考与重建建立相同的采样时间。</p></li>
+            <li><h4>可编辑参数</h4><p>背景、主体、界面和文字分层。每层可单独调整位置、缩放和色偏，背景还能分别调整上下色调。</p></li>
+            <li><h4>同步渲染输出</h4><p>同一时间输出合成画面和分层 RGBA，用于判断哪些对象贡献了可见像素。</p></li>
+          </ol>
+        </section>
+
+        <section class="technical-section" id="pixel-attribution" aria-labelledby="pixel-attribution-title">
+          <div class="technical-heading">
+            <p class="eyebrow">误差定位与来源归因</p>
+            <h3 id="pixel-attribution-title">从差异像素找回绘制对象</h3>
+            <p>对齐后的两帧转到 Lab 色彩空间。局部残差用背景噪声估计设定阈值，再用连通域保留成片区域。把残差与可见图层 ID 叠加，就能把「这一块不对」落实到已登记的对象。</p>
+          </div>
+          <div class="diagnostic-board">
+            <figure class="diagnostic-figure">
+              <div class="diagnostic-controls" role="group" aria-label="切换诊断阶段">
+                <button type="button" data-diagnostic="reference" aria-pressed="false">参考</button>
+                <button type="button" data-diagnostic="candidate" aria-pressed="false">初稿</button>
+                <button type="button" data-diagnostic="residual" aria-pressed="true">残差</button>
+                <button type="button" data-diagnostic="sources" aria-pressed="false">来源</button>
+                <button type="button" data-diagnostic="repaired" aria-pressed="false">修订后</button>
+              </div>
+              <img id="diagnostic-image" src="assets/technology/chair-residual.png" width="768" height="448" loading="lazy"
+                alt="合成椅子的局部残差，金色边界圈出座垫，蓝色框表示固定网格">
+              <figcaption id="diagnostic-caption" aria-live="polite">金线是自适应残差区域，蓝框是固定 4×4 网格。</figcaption>
+            </figure>
+            <div class="diagnostic-copy">
+              <p class="eyebrow">合成验证 · 第 19 帧</p>
+              <h4>把座垫的颜色误差定位到 ID 4</h4>
+              <p>实验只给座垫注入色偏。残差把座垫从靠背和椅腿中分离出来，修订候选随后调整该部件的颜色参数。</p>
+              <dl>
+                <div><dt>该帧区域 IoU</dt><dd>0.177 <span>→</span> <strong>0.853</strong></dd></div>
+                <div><dt>该片段留出 RGB MAE</dt><dd>0.646 <span>→</span> <strong>0.162</strong></dd></div>
+              </dl>
+            </div>
+          </div>
+          <details class="tech-disclosure">
+            <summary>残差阈值与透明遮挡怎么计算</summary>
+            <div>
+              <p><strong>残差阈值。</strong>对 Lab 距离图做 σ = 1.15 px 的高斯平滑。取中位数 <var>m</var> 与绝对中位差 MAD，阈值设为 <code>max(6, m + 4.5 × MAD)</code>。保留超过阈值的 8 连通区域，过滤面积不足 <code>max(4, round(0.00035 × 全帧像素数))</code> 的碎片。热图保留扣除背景后的正残差，便于复查弱纹理。</p>
+              <p><strong>来源排名。</strong>成片实验逐像素记录最靠前且 α ≥ 0.5 的绘制 ID。按 ID 汇总正残差，并用可见面积校正排名。来源映射只覆盖已登记的绘制对象。透明合成另做了受控验证：在 <code>source-over</code> 下，图层贡献等于自身 α 乘以上方各层的透射率。未建模的混合模式标为未知。</p>
+            </div>
+          </details>
+        </section>
+
+        <section class="technical-section" id="ground-contact" aria-labelledby="ground-contact-title">
+          <div class="technical-heading">
+            <p class="eyebrow">运动约束</p>
+            <h3 id="ground-contact-title">用同一相机投影角色和地面</h3>
+            <p>屏幕上脚可以随镜头移动。只要处于支撑期，鞋底与地面接触的世界坐标就保持固定。摆动期抬脚换锚，再进入下一次落地。</p>
+          </div>
         <div class="method-workbench">
           <div class="workbench-copy">
-            <p class="eyebrow">运动约束 · 实际渲染</p>
-            <h3>把支撑脚锁在地面上</h3>
-            <p>近景草地和人物共用一个相机。固定骨长的逆运动学让膝和踝跟随地面锚点，前景草叶按深度遮挡。</p>
-            <p class="workbench-example">逐帧拖动。支撑期内，锚点在画面中的位置随镜头移动，下面的世界坐标保持不变。</p>
+            <h4>成片里的落脚点</h4>
+            <p>第 75–80 帧，绿色标记是同一个地面锚点的画面投影。拖到第 81 帧可看见腾空时坐标读数消失。</p>
             <div class="foot-readout">
               <span>地面锚点 <span>（X, Z）</span></span>
               <output id="motion-anchor" for="motion-scrub">196.00, 59.92</output>
@@ -78,6 +135,38 @@
             </figcaption>
           </figure>
         </div>
+          <div class="motion-notes">
+            <div><h4>共用投影</h4><p>从地平线、人物尺度及路径位置标定针孔相机。地表纹理和草根反投影到近似平面，人物和落脚点使用同一视图。</p></div>
+            <div><h4>落脚相位</h4><p>按沿路径移动的距离推算步态。支撑期固定接触点，脚掌滚向脚尖时更新足底偏移。接触阴影与草尖弯折由该点驱动。</p></div>
+            <div><h4>固定骨长求解</h4><p>先限制骨盆高度，使目标落在腿的可达范围内。再由固定长度的股骨、胫骨和足底偏移解析求出膝、踝。</p></div>
+          </div>
+          <details class="tech-disclosure">
+            <summary>查看本镜头的投影、步态与验收参数</summary>
+            <div>
+              <p>设世界深度差 <var>d</var> = <var>Z</var> − <var>Z</var><sub>cam</sub>，投影比例 <var>s</var> = <var>f</var> / <var>d</var>。画面横坐标是 <var>c</var><sub>x</sub> + (<var>X</var> − <var>X</var><sub>cam</sub>)<var>s</var>，纵坐标是地平线加上「相机高度 − 物体高度」乘 <var>s</var>。该镜头采用 165 模型单位的步态周期，支撑期占周期 36%，双腿相位错开半个周期。模型腿段长度取 46 与 43。</p>
+              <p>以每帧 8 个时间点检查了 688 个姿态，覆盖 13 段支撑期，没有不可达足点。该校验针对脚底接触与骨长。追拍段与官网对比时，RGB MAE 从 42.32 降到 41.12，整镜光流误差从 5.65 升到 5.78。</p>
+            </div>
+          </details>
+        </section>
+
+        <section class="technical-section" id="validation-loop" aria-labelledby="validation-loop-title">
+          <div class="technical-heading">
+            <p class="eyebrow">定向修订与验收</p>
+            <h3 id="validation-loop-title">用三组帧把拟合和验收分开</h3>
+            <p>以「视频生成」的参数修订实验为例，每个镜头每轮最多比较六个候选。颜色修订取目标图层内的有符号误差，几何修订用高频模板匹配估计平移与缩放。导演也可以锁定镜头及图层，只改指定对象。</p>
+          </div>
+          <ol class="render-pipeline validation-pipeline">
+            <li><h4>拟合</h4><p>用拟合帧给候选参数排序。损失同时考虑全帧 RGB MAE、中心区域 RGB MAE 与亮度 SSIM。</p></li>
+            <li><h4>验收</h4><p>只把最优候选送到验收帧。实验要求损失下降超过 0.015，达不到就保留上一版参数。候选、理由与分数都写入版本日志。</p></li>
+            <li><h4>独立评估</h4><p>待版本冻结后，单独解码编码成片，在 120 个留出帧与 90 对镜头内相邻帧上检查像素误差、结构相似度和光流。</p></li>
+          </ol>
+          <details class="tech-disclosure">
+            <summary>查看该实验的损失函数与时间拆分</summary>
+            <div>
+              <p>每帧损失为 <code>0.5 × 全帧 MAE + 0.5 × 中心区域 MAE + 17 × (1 − SSIM)</code>。中心区域占画面四分之一。实验按帧号对 12 取余，拟合和验收分别从 0–3、4–7 两段选样，余数 8–11 留给独立评估。搜索器在 200 × 112 的分层画面上比较参数，独立评估读取最终导出的视频。</p>
+            </div>
+          </details>
+        </section>
         <dl class="engineering-metrics" aria-label="工程验证">
           <div>
             <dt>差异区域定位</dt>
@@ -97,7 +186,8 @@
         </dl>
         <details class="evaluation">
           <summary>工程指标口径</summary>
-          <p>区域 IoU 比较固定 4×4 网格与自适应残差区域，基于 48 段带已知错误掩膜的留出合成片段。接触校验针对近似平面上的模型坐标，检查足底重投影、骨长与触地漂移。实拍镜头的视觉相似度和运动误差单独评估。</p>
+          <p>定位 IoU 按预测区域与已知错误掩膜的交集除以并集计算。48 段留出合成视频中有 286 个有效诊断帧。触地结果来自程序化角色的近似地面模型。字节一致的重渲染结果基于同一环境下的完整优化成片。</p>
+          <p><a href="assets/technology/evidence.json" download>下载实验记录（JSON）</a></p>
         </details>
       </div>
     </section>

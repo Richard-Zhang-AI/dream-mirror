@@ -90,3 +90,27 @@ motionScrub.addEventListener("pointerenter", () => {
     image.src = "assets/motion/frame-" + frame + ".jpg";
   });
 }, { once: true });
+
+const diagnosticViews = {
+  reference: ["带观测噪声的合成参考，座垫为粉色。", "合成参考帧，粉色座垫、蓝色靠背和两条椅腿。"],
+  candidate: ["初稿只在座垫部件注入了颜色偏差。", "合成初稿，座垫呈灰紫色。"],
+  residual: ["金线是自适应残差区域，蓝框是固定 4×4 网格。", "椅子局部残差热图，金色边界包围座垫，蓝色框表示固定网格。"],
+  sources: ["绿色区域是可见图层 ID 4，映射到场景里的座垫。", "绘制来源图，座垫为绿色，靠背和椅腿使用其他颜色。"],
+  repaired: ["修订版由已接受的参数重渲染，座垫恢复粉色。", "修订后渲染，座垫色调与参考更接近。"],
+};
+const diagnosticButtons = [...document.querySelectorAll("[data-diagnostic]")];
+const diagnosticImage = document.querySelector("#diagnostic-image");
+const diagnosticCaption = document.querySelector("#diagnostic-caption");
+
+diagnosticButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const key = button.dataset.diagnostic;
+    const [caption, alt] = diagnosticViews[key];
+    diagnosticImage.src = "assets/technology/chair-" + key + ".png";
+    diagnosticImage.alt = alt;
+    diagnosticCaption.textContent = caption;
+    diagnosticButtons.forEach((control) => {
+      control.setAttribute("aria-pressed", String(control === button));
+    });
+  });
+});
