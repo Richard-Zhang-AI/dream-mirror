@@ -6,9 +6,9 @@
   <meta name="description" content="梦幻镜像 Dream Mirror 将参考视频重建为可编辑工程，支持逐镜对照与定向修订。">
   <meta name="theme-color" content="#f8f7fa">
   <title>Dream Mirror · 梦幻镜像</title>
-  <link rel="stylesheet" href="style.css?v=character-identity">
+  <link rel="stylesheet" href="style.css?v=face-study">
   <script defer src="assets/motion/frames.js"></script>
-  <script defer src="app.js?v=character-identity"></script>
+  <script defer src="app.js?v=face-study"></script>
 </head>
 <body>
   <header class="header" id="top">
@@ -99,9 +99,9 @@
 
         <aside class="identity-priority" aria-labelledby="identity-priority-title">
           <p class="eyebrow">人物 ID</p>
-          <h3 id="identity-priority-title">一个角色模板，跨镜头复用</h3>
-          <p>建镜头时先固定脸型、发际线和服装标志。转身、逆光和遮挡只改变该镜头的姿态、光照与可见部分。复测时分别看角色外观是否接近参考，以及镜头切换前后是否还像同一个人。</p>
-          <a href="#seedance-identity">看剪映「视频生成」人物修订</a>
+          <h3 id="identity-priority-title">先校准人物，再进入镜头</h3>
+          <p>从最清楚的参考帧提取可见五官，独立拟合共享头模。先对比局部相似度，再在留出帧和转头预览中检查，逐镜调整机位、姿态与光照。</p>
+          <a href="#seedance-identity">看水下侧脸对照与校准流程</a>
         </aside>
 
         <section class="workflow-detail" id="workflow-detail" aria-labelledby="workflow-detail-title">
@@ -387,7 +387,7 @@
         <div>
           <p class="eyebrow">Dream Mirror · 优化成片</p>
           <h3>剪映「视频生成」案例</h3>
-          <p class="seedance-description">最新版贯穿草地侧跑、转身和水下镜头，使用同一套可重绘的角色模型。完整成片 15.08 秒。</p>
+          <p class="seedance-description">15.08 秒的复刻成片使用共享角色模型，贯穿草地侧跑、转身和水下镜头。</p>
           <button class="outline-action" type="button" id="open-seedance"><span class="play-icon" aria-hidden="true"></span> 播放官网原片</button>
         </div>
         <figure>
@@ -397,14 +397,36 @@
         </figure>
       </div>
       <section id="seedance-identity" class="seedance-identity" aria-labelledby="seedance-id-title">
-        <h3 id="seedance-id-title">人物 ID 如何跨镜头保持</h3>
-        <div class="identity-points">
-          <div><strong>固定身份特征</strong><p>侧脸轮廓、鼻梁和下颌来自同一套三维头部网格。发束根部和服装基础色也随角色保存。</p></div>
-          <div><strong>逐镜调整状态</strong><p>每镜拟合人物的位置、大小、偏航和俯仰。风、水流和光照只改变当前帧的外观。</p></div>
-          <div><strong>按可见证据判断</strong><p>匹配原型只使用可见标志点，跨镜头检验候选。尺度太小、遮挡过重或候选接近时返回未知。</p></div>
+        <header class="identity-study-heading">
+          <div>
+            <p class="eyebrow">人物 ID · 独立头像实验</p>
+            <h3 id="seedance-id-title">先对准一张侧脸</h3>
+          </div>
+          <p>水下近景能看清鼻梁、鼻尖和唇线。我们用这些轮廓拟合三维头模，再用同一个模型渲染转头。</p>
+        </header>
+        <div class="identity-media">
+          <figure>
+            <img src="assets/identity/reference-f222.jpg" width="528" height="528" loading="lazy"
+              alt="剪映原片第 222 帧的水下侧脸，鱼鳍遮挡下颌">
+            <figcaption><strong>剪映原片</strong><span>第 222 帧 · 局部</span></figcaption>
+          </figure>
+          <figure>
+            <video id="face-turntable" controls playsinline preload="none" width="600" height="600"
+              src="assets/identity/face-turntable.mp4" poster="assets/identity/profile-render.png"
+              aria-label="Dream Mirror 纯代码头像的 5 秒转头预览"></video>
+            <figcaption><strong>Dream Mirror · 纯代码</strong><span>同角度海报 · 5 秒转头</span></figcaption>
+          </figure>
         </div>
+        <ol class="identity-points" role="list" aria-label="人物身份校准流程">
+          <li><strong>挑清晰帧</strong><p>标记可见轮廓。鱼鳍挡住的下颌与没有参考的正脸记为未知。</p></li>
+          <li><strong>分开拟合机位和脸</strong><p>用额头和鼻尖对齐画面，微调鼻梁和唇线的三维深度。</p></li>
+          <li><strong>锁定模板再渲染</strong><p>同一网格驱动转头。皮肤、发丝和光照分别调整。</p></li>
+          <li><strong>留出帧复测</strong><p>只量可见轮廓。侧脸比例与材质观感分别回看，再决定是否接入成片。</p></li>
+        </ol>
+        <p class="identity-measure"><strong>约 1 像素</strong><span>同镜头两帧留出样本的渲染轮廓平均偏差。皮肤受光和发际线仍有可见差距，正脸缺少清晰参考。</span></p>
         <details class="evaluation">
-          <summary>人物指标与验证边界</summary>
+          <summary>校准依据与历次人物指标</summary>
+          <p>以第 220 帧建初始轮廓，第 218 帧做有约束的局部微调。第 216 和 222 帧共检查 8 个未用于对齐的可见点。透明渲染的轮廓偏差从 1.70 降至 1.03 个原片像素，原片边缘本身也有约 1–2 像素的标注不确定性。<a href="assets/identity/contour-check.json">查看逐点记录</a></p>
           <p>合成匹配使用四种候选和四个已知视角。48 组含遮挡和离群点的观测中，45 组判对，3 组弃权，0 组错配。实片以共享模板和人工视角锚点重绘。</p>
           <p>在本片参考帧的相同头部区域，草地的 7 个头部框 RGB 误差由 88.67 降至 61.57，水下 4 个调参框由 35.73 升至 38.61。此指标同时受到光照和框内背景影响。</p>
         </details>

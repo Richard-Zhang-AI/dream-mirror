@@ -56,12 +56,17 @@ document.querySelectorAll("[data-time]").forEach((button) => {
 const dialog = document.querySelector("#seedance-dialog");
 const secondaryPlayer = document.querySelector("#seedance-video");
 const groundedPlayer = document.querySelector("#seedance-grounded");
+const inlinePlayers = [player, groundedPlayer, document.querySelector("#face-turntable")];
 
-player.addEventListener("play", () => groundedPlayer.pause());
-groundedPlayer.addEventListener("play", () => player.pause());
+for (const video of inlinePlayers) {
+  video.addEventListener("play", () => {
+    for (const other of inlinePlayers) {
+      if (other !== video) other.pause();
+    }
+  });
+}
 document.querySelector("#open-seedance").addEventListener("click", () => {
-  player.pause();
-  groundedPlayer.pause();
+  for (const video of inlinePlayers) video.pause();
   if (!secondaryPlayer.getAttribute("src")) secondaryPlayer.src = "assets/seedance-reference.mp4";
   dialog.showModal();
   secondaryPlayer.play().catch(() => {});
