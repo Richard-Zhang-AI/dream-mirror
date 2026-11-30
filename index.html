@@ -6,7 +6,7 @@
   <meta name="description" content="梦幻镜像 Dream Mirror 将参考视频重建为可编辑工程，支持逐镜对照与定向修订。">
   <meta name="theme-color" content="#f8f7fa">
   <title>Dream Mirror · 梦幻镜像</title>
-  <link rel="stylesheet" href="style.css?v=production-workflow">
+  <link rel="stylesheet" href="style.css?v=visual-workflow">
   <script defer src="assets/motion/frames.js"></script>
   <script defer src="app.js?v=production-workflow"></script>
 </head>
@@ -50,28 +50,52 @@
           <p>以 29.67 秒的官网首屏片为例。从分镜、场景重建到逐轮返修，每一步都交付可继续编辑的工程或可追溯的对照。</p>
         </div>
 
-        <ol class="process-steps" aria-label="复刻流程">
-          <li id="process-capture">
-            <h3>拆原片</h3>
-            <p>对齐 24 fps、712 帧的时间轴。按镜头标记切点、构图、机位和动作发生时刻，把桌前手势、键盘微距和剪辑界面拆成独立任务。</p>
-            <p class="process-output">产出 <strong>分镜与时间码</strong></p>
-          </li>
-          <li id="scene-model">
-            <h3>搭建可编辑镜头</h3>
-            <p>用 Three.js 搭房间、角色和键盘，用 Moodreel 按绝对时间逐帧渲染。角色、手、键帽、相机和灯光分别驱动，参数可单独替换。</p>
-            <p class="process-output">产出 <strong>初版成片与场景工程</strong></p>
-          </li>
-          <li id="pixel-attribution">
-            <h3>对照找差异</h3>
-            <p>按同一时间码并排回看，结合画面结构、色调和运动对照。把「这个镜头不像」落成镜头、对象和具体问题，例如指尖落点和键帽位置对不上。</p>
-            <p class="process-output">产出 <strong>带时间码的修改清单</strong></p>
-          </li>
-          <li id="validation-loop">
-            <h3>按反馈返修并复测</h3>
-            <p>在上一版工程里只重做目标对象或动作，再输出完整片。比较目标镜头是否改善，同时检查相邻镜头、遮挡和全片分数。</p>
-            <p class="process-output">产出 <strong>可回放的版本与对照</strong></p>
-          </li>
-        </ol>
+        <figure class="process-map" aria-label="豆包 × 剪映复刻流程图">
+          <ol class="process-steps">
+            <li id="process-capture">
+              <h3>拆原片</h3>
+              <div class="process-visual process-filmstrip" aria-label="原片的三张分镜帧">
+                <div><img src="assets/process/reference-desk.jpg" width="216" height="378" loading="lazy" alt="桌前角色"><time datetime="PT4.75S">04.75</time></div>
+                <div><img src="assets/process/reference-key.jpg" width="216" height="378" loading="lazy" alt="指尖落键"><time datetime="PT12.4167S">12.42</time></div>
+                <div><img src="assets/process/reference-track.jpg" width="216" height="378" loading="lazy" alt="剪辑工作台"><time datetime="PT17.5S">17.50</time></div>
+              </div>
+              <p>对齐 24 fps、712 帧的时间轴。标记切点、构图、机位和动作时刻，把桌前手势、按键微距和编辑界面拆成独立镜头。</p>
+              <p class="process-output">产出 <strong>分镜与时间码</strong></p>
+            </li>
+            <li id="scene-model">
+              <h3>搭建可编辑镜头</h3>
+              <div class="process-visual process-scene">
+                <img src="assets/process/character-before.jpg" width="800" height="450" loading="lazy" alt="重建的桌前镜头，标出角色、手和笔记本三个可编辑对象">
+                <span class="scene-tag scene-role">角色</span>
+                <span class="scene-tag scene-hand">手势</span>
+                <span class="scene-tag scene-prop">道具</span>
+              </div>
+              <p>用 Three.js 搭房间、角色和键盘，用 Moodreel 按绝对时间逐帧渲染。角色、手势、道具、相机和灯光可以分别调整。</p>
+              <p class="process-output">产出 <strong>初版成片与场景工程</strong></p>
+            </li>
+            <li id="pixel-attribution">
+              <h3>对照找差异</h3>
+              <div class="process-visual process-pair" aria-label="第 298 帧的按键局部对照">
+                <div><img src="assets/process/reference-key-review.jpg" width="260" height="294" loading="lazy" alt="官网原片指腹已触及键帽"><span>原片</span></div>
+                <div><img src="assets/process/character-key-review.jpg" width="260" height="294" loading="lazy" alt="手部返修前，指尖与键帽仍有间隙"><span>返修前</span></div>
+              </div>
+              <p>按同一时间码看构图、色调和运动。把「这个镜头不像」落成可修改的问题，例如第 298 帧的指尖还没有接触键帽。</p>
+              <p class="process-output">产出 <strong>带时间码的修改清单</strong></p>
+            </li>
+            <li id="validation-loop">
+              <h3>按反馈返修并复测</h3>
+              <div class="process-visual process-reviewed">
+                <img src="assets/process/hand-after.jpg" width="800" height="450" loading="lazy" alt="手部细化后的第 298 帧，手指按下键帽">
+                <span>第 298 帧 · 返修后</span>
+              </div>
+              <p>在上一版工程里重做目标对象，再输出完整片。复测目标镜头，同时检查相邻镜头、遮挡和全片分数。</p>
+              <p class="process-output">产出 <strong>可回放的版本与对照</strong></p>
+            </li>
+          </ol>
+          <figcaption class="process-feedback">
+            <span>复测还有偏差 <span class="feedback-arrow" aria-hidden="true">→</span> 回到同帧对照，进入下一轮返修</span>
+          </figcaption>
+        </figure>
 
         <section class="revision-story" aria-labelledby="revision-story-title">
           <div class="revision-heading">
