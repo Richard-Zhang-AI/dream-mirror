@@ -6,7 +6,7 @@
   <meta name="description" content="梦幻镜像 Dream Mirror 将参考视频重建为可编辑工程，支持逐镜对照与定向修订。">
   <meta name="theme-color" content="#f8f7fa">
   <title>Dream Mirror · 梦幻镜像</title>
-  <link rel="stylesheet" href="style.css?v=check-evidence">
+  <link rel="stylesheet" href="style.css?v=evaluator-roles">
   <script defer src="assets/motion/frames.js"></script>
   <script defer src="app.js?v=seedance-three-way"></script>
 </head>
@@ -252,11 +252,21 @@
           <div class="style-validation" data-style-explorer>
             <h4>检查、返修与回归验收</h4>
             <p class="style-check-baseline"><strong>每轮固定</strong> · 同一参考、帧率、时间窗与门槛。保留上一版用于回归对照。</p>
+            <dl class="style-evaluator-key" aria-label="两种评估方式">
+              <div>
+                <dt><span class="style-eval-tag">程序规则 · <span lang="en">Rule-based</span></span></dt>
+                <dd>Moodreel 计算指标、对照门槛并生成报告。通过、失败和未知都来自程序。</dd>
+              </div>
+              <div>
+                <dt><span class="style-eval-tag style-eval-model">大模型视觉判读</span></dt>
+                <dd>Codex Agent 看同帧图和连续关键帧，判断哪里影响观感，再回查代码、提出修改并判断是否保留。</dd>
+              </div>
+            </dl>
             <ol class="style-review-loop" id="style-review-loop" data-style-nav role="list" aria-label="完整检查与返修闭环" tabindex="-1">
-              <li><a href="#style-check-start"><strong>分层检查</strong><span>单帧 · 构图 · 运动 · 成片</span></a></li>
-              <li><a href="#style-report"><strong>汇总证据</strong><span>报告读数 · 时间码 · 版本对照</span></a></li>
-              <li><a href="#style-review"><strong>定位根因</strong><span>Agent 看证据 · 指向可改参数</span></a></li>
-              <li><a href="#style-revise"><strong>重渲与回归</strong><span>复测目标镜头 · 检查全片</span></a></li>
+              <li><a href="#style-check-start"><strong>分层检查</strong><span>程序规则 · 四层指标</span></a></li>
+              <li><a href="#style-report"><strong>汇总证据</strong><span>程序规则 · 抽帧与版本对照</span></a></li>
+              <li><a href="#style-review"><strong>视觉判读与定位</strong><span>大模型看图 · 回查源码</span></a></li>
+              <li><a href="#style-revise"><strong>重渲与回归</strong><span>程序复测 · Agent 决定取舍</span></a></li>
             </ol>
             <div class="style-review-feedback" role="group" aria-label="复测后如何处理">
               <p><strong>目标改善且其余镜头无回退</strong><span>保留本轮改动，记录整片验收结果。</span></p>
@@ -267,8 +277,8 @@
               <h5 id="style-check-start-title">四层检查 · 《First Light – A New Interpretation》第 3 轮</h5>
               <div class="style-check-layers" id="style-check-metrics" tabindex="-1">
                 <article>
-                  <h6>单帧外观 <code>frame-check</code></h6>
-                  <p>检查色板、亮度分布、纸纹、暗角和边缘。</p>
+                  <h6>单帧外观 <code>frame-check</code> <span class="style-eval-tag">程序规则</span></h6>
+                  <p>量化色板覆盖、亮度分布、纸纹、暗角和边缘，逐项比较阈值或参考区间。</p>
                   <figure class="style-layer-media">
                     <img src="assets/technology/risograph/check-frame.jpg" width="800" height="450" loading="lazy"
                       alt="横渡镜头第 6.75 秒，深青色水面上有浅色网点带和一位游泳者">
@@ -283,8 +293,8 @@
                 </article>
 
                 <article>
-                  <h6>场景构图 <code>scene-check</code></h6>
-                  <p>对照明暗块的布局，找出最接近参考的样本。</p>
+                  <h6>场景构图 <code>scene-check</code> <span class="style-eval-tag">程序规则</span></h6>
+                  <p>从帧中提取明暗块布局，计算构图相似度，再按阈值判定。</p>
                   <div class="style-layer-pair">
                     <figure class="style-layer-media">
                       <img src="assets/technology/risograph/check-scene-final.jpg" width="800" height="450" loading="lazy"
@@ -303,8 +313,8 @@
                 </article>
 
                 <article>
-                  <h6>运动时序 <code>motion-check</code></h6>
-                  <p>对照入场时长、缓动、隔帧节奏和转场。</p>
+                  <h6>运动时序 <code>motion-check</code> <span class="style-eval-tag">程序规则</span></h6>
+                  <p>程序跟踪运动并拟合曲线，再用时长、缓动、隔帧和转场规则判定。证据不足的项目标为未知。</p>
                   <ol class="style-shot-timeline" role="list" aria-label="13.5 秒成片的三个镜头">
                     <li><b>晨景</b><span>0.00–4.25</span></li>
                     <li><b>横渡</b><span>4.25–10.25</span></li>
@@ -322,8 +332,8 @@
                 </article>
 
                 <article>
-                  <h6>成片验收 <code>film check</code></h6>
-                  <p>检查字卡可读时长、片中黑帧与素材记录，并汇总风格检查。</p>
+                  <h6>成片验收 <code>film check</code> <span class="style-eval-tag">程序规则</span></h6>
+                  <p>根据渲染时记录的文字和可见时长检验字卡，用 FFmpeg 查黑屏，按清单查素材，再合并风格检查结果。</p>
                   <figure class="style-layer-media">
                     <video controls playsinline preload="none" width="800" height="450"
                       src="assets/technology/risograph/check-final.mp4" poster="assets/technology/risograph/check-film.jpg"
@@ -338,6 +348,7 @@
                   <strong class="style-check-warning">总验收未通过 · 缓动和转场仍有差异</strong>
                 </article>
               </div>
+              <p class="style-evaluator-note">本轮未启用可选的 CSD 风格嵌入检查。另见 <a href="#style-review">Codex Agent 的视觉判读示例</a>。</p>
               <details class="style-check-more">
                 <summary>查看未通过的运动项</summary>
                 <p>入场时长测得 1.646 秒，参考为 1.677 秒，此项通过。线性缓动占比与参考不同。参考只有一镜，成片为切到横渡和标题保留了两处硬切，转场项也失败。没有足够可读事件的项目保留为未知。</p>
@@ -345,8 +356,8 @@
             </section>
 
             <section class="style-step" id="style-report" tabindex="-1" aria-labelledby="style-report-title">
-              <h5 id="style-report-title">汇总证据 · 同一时间窗对照两版</h5>
-              <p>报告标出异常读数、时间码和对应帧。<code>compare</code> 测量版本间的差异，定位改动影响了哪些镜头。</p>
+              <h5 id="style-report-title">汇总证据 · 同一时间窗对照两版 <span class="style-eval-tag">程序规则</span></h5>
+              <p>程序按时间码抽帧、生成并排图。<code>compare</code> 计算结构、细节和运动差异，标出哪些镜头发生变化。</p>
               <figure class="style-check-figure style-window-figure">
                 <img src="assets/technology/risograph/round-1-windows.jpg" width="1920" height="540" loading="lazy"
                   alt="草稿与第 1 轮画面按晨景、横渡和标题三个窗口并排对照，晨景前景青墨变化明显">
@@ -367,18 +378,18 @@
             </section>
 
             <section class="style-step" id="style-review" tabindex="-1" aria-labelledby="style-review-title">
-              <h5 id="style-review-title">定位根因 · 晨景的青墨为什么偏暗</h5>
-              <p>Agent 用第 0.75 秒的报告和画面回查绘图逻辑，把异常落实到可改的参数。</p>
+              <h5 id="style-review-title">视觉判读 · 晨景的青墨为什么偏暗 <span class="style-eval-tag style-eval-model">大模型视觉判读</span></h5>
+              <p>程序标出了缺色。Codex Agent 看第 0.75 秒的对照帧，判断偏暗集中在前景，再回查绘图逻辑定位到两层青墨叠印。</p>
               <ol class="style-check-chain" role="list" aria-label="从指标定位到源码修改">
-                <li><strong>读数</strong><span>色板覆盖率 49.8%，报告标记青墨缺失。</span></li>
-                <li><strong>查源码</strong><span>两层青墨在前景大面积相乘，颜色变暗。</span></li>
-                <li><strong>限定修改</strong><span>在两层墨下分别留纸底，缩小叠印区。</span></li>
+                <li><strong>程序读数</strong><span>色板覆盖率 49.8%，报告标记青墨缺失。</span></li>
+                <li><strong>Agent 看图与查源码</strong><span>两层青墨在前景大面积相乘，颜色变暗。</span></li>
+                <li><strong>Agent 定义修改</strong><span>在两层墨下分别留纸底，缩小叠印区。</span></li>
               </ol>
             </section>
 
             <section class="style-step" id="style-revise" tabindex="-1" aria-labelledby="style-revise-title">
               <h5 id="style-revise-title">重渲与回归 · 先验目标，再查其余镜头</h5>
-              <p>修改 JavaScript 后渲染整片。第 1 轮复测晨景第 0.75 秒，并对比上一版的横渡与标题窗口。</p>
+              <p>修改 JavaScript 后重渲整片。第 1 轮，程序复测晨景第 0.75 秒，并对比上一版的横渡与标题窗口。</p>
               <div class="style-demo-grid style-repair-pair">
                 <figure>
                   <img src="assets/technology/risograph/dawn-before.jpg" width="800" height="450" loading="lazy"
@@ -400,7 +411,8 @@
                   <div><dt>第 2 轮 · 横渡</dt><dd>3 / 10</dd></div>
                   <div><dt>第 3 轮 · 纸纹与标题</dt><dd>10 / 10</dd></div>
                 </dl>
-                <p>第 2 轮改善人物和尾迹，颗粒仍偏强。第 3 轮修正颗粒和标题色层，整片仍有 <a href="#style-check-start">两项运动检查未通过</a>。</p>
+                <p><span class="style-eval-tag style-eval-model">Agent 取舍</span> 第 2 轮回看时发现游泳者和尾迹更容易辨认，因此保留改动。第 3 轮保留了切向横渡和字卡的硬切。</p>
+                <p><span class="style-eval-tag">程序结果</span> 第 2 轮颗粒检查仍失败。第 3 轮单帧全过，整片仍有 <a href="#style-check-start">两项运动检查未通过</a>。</p>
               </div>
             </section>
             <a class="style-step-return" href="#style-review-loop">返回返修流程 <span aria-hidden="true">↑</span></a>
