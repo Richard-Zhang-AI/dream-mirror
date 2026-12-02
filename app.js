@@ -54,12 +54,77 @@ document.querySelectorAll("[data-time]").forEach((button) => {
 });
 
 const seedanceComparison = document.querySelector("#seedance-comparison");
-if (matchMedia("(max-width: 700px)").matches) {
-  seedanceComparison.width = 560;
-  seedanceComparison.height = 1044;
-  seedanceComparison.poster = seedanceComparison.dataset.stackedPoster;
-  seedanceComparison.src = seedanceComparison.dataset.stackedSrc;
+const seedanceNarrow = matchMedia("(max-width: 700px)");
+const seedanceModes = [...document.querySelectorAll("[data-seedance-mode]")];
+const seedanceCaption = document.querySelector("#seedance-media-caption");
+const seedanceChapters = document.querySelector("#seedance-chapters");
+const seedanceLegend = document.querySelector("#seedance-proof-legend");
+const seedanceError = document.querySelector("#seedance-media-error");
+const seedanceLink = document.querySelector("#seedance-media-link");
+const seedanceClips = {
+  film: {
+    wide: ["comparison", 1728, 362],
+    narrow: ["comparison-stacked", 560, 1044],
+    caption: "15.08 秒 · 362 帧 · 24 fps",
+    label: "剪映原片、Dream Mirror 纯代码版和生成工具版全片同步对照",
+  },
+  repair: {
+    wide: ["revision-proof", 1136, 736],
+    caption: "同一指令 · 修改前后 · 0.5 倍速",
+    label: "纯代码版与生成工具版隐藏圈选控件和片尾字标的返修前后对照",
+  },
+};
+const seedanceEvents = { controls: 0, title: 4 };
+let seedanceMode = "film";
+let seedanceSeek = null;
+
+function setSeedanceClip(mode, time = null, autoplay = false) {
+  seedanceMode = mode;
+  const clip = seedanceClips[mode];
+  const [name, width, height] = seedanceNarrow.matches && clip.narrow ? clip.narrow : clip.wide;
+  const path = `assets/seedance/${name}`;
+  const source = `${path}.mp4?v=timeline-v1`;
+  const sourceChanged = seedanceComparison.getAttribute("src") !== source;
+  seedanceSeek = time;
+  if (sourceChanged) {
+    seedanceError.hidden = true;
+    seedanceComparison.width = width;
+    seedanceComparison.height = height;
+    seedanceComparison.poster = `${path}.jpg?v=timeline-v1`;
+    seedanceComparison.src = source;
+    seedanceLink.href = source;
+    seedanceComparison.load();
+  } else if (seedanceComparison.readyState >= HTMLMediaElement.HAVE_METADATA) {
+    applySeedanceSeek();
+  }
+  seedanceComparison.setAttribute("aria-label", clip.label);
+  seedanceCaption.textContent = clip.caption;
+  seedanceChapters.hidden = mode !== "repair";
+  seedanceLegend.hidden = mode !== "repair";
+  seedanceModes.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.seedanceMode === mode)));
+  if (autoplay) seedanceComparison.play().catch(() => {});
 }
+
+function applySeedanceSeek() {
+  if (seedanceSeek === null) return;
+  seedanceComparison.currentTime = Math.min(seedanceSeek, seedanceComparison.duration);
+  seedanceSeek = null;
+}
+
+seedanceComparison.addEventListener("loadedmetadata", applySeedanceSeek);
+seedanceComparison.addEventListener("error", () => { seedanceError.hidden = false; });
+seedanceModes.forEach((button) => {
+  button.addEventListener("click", () => {
+    if (seedanceMode !== button.dataset.seedanceMode) setSeedanceClip(button.dataset.seedanceMode);
+  });
+});
+document.querySelectorAll("[data-seedance-event]").forEach((control) => {
+  control.addEventListener("click", () => setSeedanceClip("repair", seedanceEvents[control.dataset.seedanceEvent], true));
+});
+seedanceNarrow.addEventListener("change", () => {
+  if (seedanceMode === "film") setSeedanceClip(seedanceMode, seedanceComparison.currentTime, !seedanceComparison.paused);
+});
+setSeedanceClip(seedanceMode);
 player.addEventListener("play", () => seedanceComparison.pause());
 seedanceComparison.addEventListener("play", () => player.pause());
 

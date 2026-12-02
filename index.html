@@ -6,9 +6,9 @@
   <meta name="description" content="梦幻镜像 Dream Mirror 将参考视频重建为可编辑工程，支持逐镜对照与定向修订。">
   <meta name="theme-color" content="#f8f7fa">
   <title>Dream Mirror · 梦幻镜像</title>
-  <link rel="stylesheet" href="style.css?v=evaluator-roles">
+  <link rel="stylesheet" href="style.css?v=shared-timeline-v1">
   <script defer src="assets/motion/frames.js"></script>
-  <script defer src="app.js?v=seedance-three-way"></script>
+  <script defer src="app.js?v=shared-timeline-v1"></script>
 </head>
 <body>
   <header class="header" id="top">
@@ -44,57 +44,76 @@
       <div class="wrap">
         <div class="section-intro">
           <div>
-            <p class="eyebrow">复刻方法 · 豆包 × 剪映</p>
+            <p class="eyebrow">Dream Mirror · 复刻流程</p>
             <h2 id="method-title">从拆解原片到逐轮返修</h2>
           </div>
-          <p>29.67 秒 · 24 fps · 712 帧<br><a class="style-pack-link" href="#style-pack">查看风格包和实测对照 <span aria-hidden="true">↓</span></a></p>
+          <p>把原片变成可执行的镜头规格。纯代码与生成工具版共用时间轴，修改后按同一帧号核对目标和影响范围。</p>
         </div>
 
-        <figure class="process-map" aria-label="豆包 × 剪映复刻流程图">
+        <figure class="process-map" aria-label="以 Seedance 案例说明 Dream Mirror 复刻流程">
           <ol class="process-steps" role="list">
             <li id="process-capture">
-              <h3>拆原片</h3>
-              <div class="process-visual process-filmstrip" aria-label="原片的三张分镜帧">
-                <div><img src="assets/process/reference-desk.jpg" width="216" height="378" loading="lazy" alt="桌前角色"><time datetime="PT4.75S">04.75</time></div>
-                <div><img src="assets/process/reference-key.jpg" width="216" height="378" loading="lazy" alt="指尖落键"><time datetime="PT12.4167S">12.42</time></div>
-                <div><img src="assets/process/reference-track.jpg" width="216" height="378" loading="lazy" alt="剪辑工作台"><time datetime="PT17.5S">17.50</time></div>
+              <h3>拆解原片</h3>
+              <div class="process-visual process-filmstrip" aria-label="原片的三张时间码证据">
+                <div><img src="assets/seedance/reference-monitor.jpg" width="480" height="270" loading="lazy" alt="摄影机监视器里的花野画面"><time datetime="PT1.92S">01.92</time></div>
+                <div><img src="assets/seedance/reference-controls.jpg" width="480" height="270" loading="lazy" alt="剪辑控件圈选花瓣"><time datetime="PT6.88S">06.88</time></div>
+                <div><img src="assets/seedance/reference-water.jpg" width="480" height="270" loading="lazy" alt="水下镜头里的角色与鱼"><time datetime="PT9.25S">09.25</time></div>
               </div>
-              <p>标记切镜、机位和动作帧</p>
-              <p class="process-output">产出 <strong>分镜与时间码</strong></p>
+              <p>标记切镜、转场、人物和可见图层，把观察对应到原片帧。</p>
+              <p class="process-output">产出 <strong>带时间码的镜头规格</strong></p>
             </li>
             <li id="scene-model">
-              <h3>搭建可编辑镜头</h3>
-              <div class="process-visual process-scene">
-                <img src="assets/process/character-before.jpg" width="800" height="450" loading="lazy" alt="重建的桌前镜头，标出角色、手和笔记本三个可编辑对象">
-                <span class="scene-tag scene-role">角色</span>
-                <span class="scene-tag scene-hand">手势</span>
-                <span class="scene-tag scene-prop">道具</span>
+              <h3>构建两路镜头</h3>
+              <div class="process-visual process-pair workflow-pair" aria-label="同一水下镜头的两条渲染路径">
+                <div><img src="assets/seedance/procedural-water.jpg" width="480" height="270" loading="lazy" alt="纯代码渲染的水下角色和金鱼"><span>纯代码</span></div>
+                <div><img src="assets/seedance/hybrid-water.jpg" width="480" height="270" loading="lazy" alt="生成素材与代码合成的水下角色和金鱼"><span>生成＋代码</span></div>
               </div>
-              <p>Three.js 建场景 · Moodreel 逐帧渲染</p>
-              <p class="process-output">产出 <strong>初版成片与场景工程</strong></p>
+              <p>按共用时间轴组装相机、角色和叠层。两路可独立选择资产和渲染方式。</p>
+              <p class="process-output">产出 <strong>两套可重渲染工程</strong></p>
             </li>
             <li id="pixel-attribution">
-              <h3>对照找差异</h3>
-              <div class="process-visual process-pair" aria-label="第 298 帧的按键局部对照">
-                <div><img src="assets/process/reference-key-review.jpg" width="260" height="294" loading="lazy" alt="官网原片指腹已触及键帽"><span>原片</span></div>
-                <div><img src="assets/process/character-key-review.jpg" width="260" height="294" loading="lazy" alt="手部返修前，指尖与键帽仍有间隙"><span>返修前</span></div>
+              <h3>同帧定位差异</h3>
+              <div class="process-visual process-pair workflow-pair" aria-label="原片与生成素材复刻第 165 帧对照">
+                <div><img src="assets/seedance/reference-controls.jpg" width="480" height="270" loading="lazy" alt="原片第 165 帧的花瓣圈选界面"><span>原片</span></div>
+                <div><img src="assets/seedance/hybrid-controls.jpg" width="480" height="270" loading="lazy" alt="复刻第 165 帧的花瓣圈选界面"><span>复刻</span></div>
               </div>
-              <p>同帧找出构图、色调和动作偏差</p>
-              <p class="process-output">产出 <strong>带时间码的修改清单</strong></p>
+              <p>对齐同一帧回看构图、动作与遮挡，把反馈写成图层、帧段和预期变化。</p>
+              <p class="process-output">产出 <strong>有边界的返修指令</strong></p>
             </li>
             <li id="validation-loop">
-              <h3>按反馈返修并复测</h3>
+              <h3>定向返修与复测</h3>
               <div class="process-visual process-reviewed">
-                <img src="assets/process/hand-after.jpg" width="800" height="450" loading="lazy" alt="手部细化后的第 298 帧，手指按下键帽">
-                <span>第 298 帧 · 返修后</span>
+                <img src="assets/seedance/hybrid-controls-revision.jpg" width="480" height="270" loading="lazy" alt="复刻第 165 帧隐藏圈选界面后，花瓣和背景仍然可见">
+                <span>第 165 帧 · 返修后</span>
               </div>
-              <p>定向改镜头 · 复测局部与全片</p>
-              <p class="process-output">产出 <strong>可回放的版本与对照</strong></p>
+              <p>两路执行同一指令。独立评审逐帧核对目标变化与区间外像素。</p>
+              <p class="process-output">产出 <strong>三路对照与回归证据</strong></p>
             </li>
           </ol>
           <figcaption class="process-feedback">
             <span>复测发现偏差 <span aria-hidden="true">↶</span> <a href="#pixel-attribution">回到同帧对照</a></span>
           </figcaption>
+        </figure>
+
+        <figure class="workflow-contract" aria-labelledby="workflow-contract-title">
+          <figcaption>
+            <div>
+              <p class="eyebrow">Seedance · 整片回放</p>
+              <h3 id="workflow-contract-title">一条时间轴，两条渲染路径</h3>
+            </div>
+            <p>6 个基础镜段 · 362 帧 · 24 fps</p>
+          </figcaption>
+          <div class="workflow-timeline" aria-label="整片镜段和两处获准修改的帧段">
+            <div class="workflow-timecode" aria-hidden="true"><span>00:00</span><span>00:05</span><span>00:10</span><span>00:15</span></div>
+            <ol class="workflow-shots" aria-label="复刻工程的基础镜段">
+              <li>取景器</li><li>花野与替换</li><li>水下与星海</li><li><span>快切</span></li><li><span>场记</span></li><li>片尾</li>
+            </ol>
+            <div class="workflow-scopes" aria-hidden="true"><span></span><span></span></div>
+          </div>
+          <div class="workflow-scope-links">
+            <a href="#seedance" data-seedance-event="controls"><span>F160–175</span> 隐藏圈选控件 <span aria-hidden="true">↘</span></a>
+            <a href="#seedance" data-seedance-event="title"><span>F336–361</span> 隐藏片尾字标 <span aria-hidden="true">↘</span></a>
+          </div>
         </figure>
 
         <aside class="identity-priority" aria-labelledby="identity-priority-title">
@@ -107,7 +126,7 @@
         <section class="revision-story" aria-labelledby="revision-story-title">
           <div class="revision-heading">
             <div>
-              <p class="eyebrow">实际返修</p>
+            <p class="eyebrow">实际返修 · 豆包 × 剪映</p>
               <h3 id="revision-story-title">两次反馈，两处具体改动</h3>
             </div>
             <div class="revision-switch" role="group" aria-label="查看返修案例">
@@ -485,17 +504,37 @@
       <section class="secondary-result seedance-result" id="seedance" aria-labelledby="seedance-title">
         <header class="seedance-heading">
           <div>
-            <p class="eyebrow">Seedance · 三版同步对照</p>
+            <p class="eyebrow">Seedance · 整片对照与返修</p>
             <h3 id="seedance-title">剪映「视频生成」案例</h3>
           </div>
-          <p>同一时间码对照完整 15.08 秒。生成素材版包含最新的连续骨架跑步优化。</p>
+          <p>同一时间码观看官网参考与两路复刻，再切到返修实验，查看同一指令的作用范围。</p>
         </header>
-        <figure>
+        <div class="seedance-controls">
+          <div class="revision-switch" role="group" aria-label="Seedance 对照模式">
+            <button type="button" data-seedance-mode="film" aria-pressed="true" aria-controls="seedance-comparison">全片三路对照</button>
+            <button type="button" data-seedance-mode="repair" aria-pressed="false" aria-controls="seedance-comparison">局部返修验证</button>
+          </div>
+          <p id="seedance-media-caption" aria-live="polite">15.08 秒 · 362 帧 · 24 fps</p>
+        </div>
+        <figure class="seedance-media">
           <video id="seedance-comparison" controls playsinline preload="none" width="1728" height="362"
-            src="assets/seedance/comparison.mp4" poster="assets/seedance/comparison.jpg"
-            data-stacked-src="assets/seedance/comparison-stacked.mp4" data-stacked-poster="assets/seedance/comparison-stacked.jpg"
-            aria-label="剪映原片、Dream Mirror 纯代码复刻和生成素材加运动优化版的同步对照"></video>
+            src="assets/seedance/comparison.mp4?v=timeline-v1" poster="assets/seedance/comparison.jpg?v=timeline-v1"
+            aria-label="剪映原片、Dream Mirror 纯代码版和生成工具版全片同步对照"></video>
+          <p class="seedance-media-error" id="seedance-media-error" role="status" hidden>播放器暂时无法加载。<a href="assets/seedance/comparison.mp4?v=timeline-v1" id="seedance-media-link">打开对照视频</a></p>
+          <figcaption id="seedance-proof-legend" hidden><span>上排纯代码 · 下排生成＋代码</span><span>左侧默认 · 右侧返修</span></figcaption>
         </figure>
+        <div class="seedance-chapters" id="seedance-chapters" hidden role="group" aria-label="跳转到返修实验片段">
+          <button type="button" data-seedance-event="controls"><time datetime="PT0S">00:00</time> 隐藏圈选控件</button>
+          <button type="button" data-seedance-event="title"><time datetime="PT4S">00:04</time> 隐藏片尾字标</button>
+        </div>
+        <div class="seedance-proof">
+          <dl class="seedance-checks">
+            <div><dt>724 帧</dt><dd>默认重渲染逐帧一致</dd></div>
+            <div><dt>42 帧</dt><dd>两版各在指定帧段生效</dd></div>
+            <div><dt>0 像素</dt><dd>返修区间外的画布变化</dd></div>
+          </dl>
+          <p>逐帧结果来自编码前的画布对照。H.264 帧间压缩会影响解码后的像素。</p>
+        </div>
       </section>
       <details class="evaluation seedance-notes" id="ground-contact">
         <summary>跑步镜头的落脚约束</summary>
