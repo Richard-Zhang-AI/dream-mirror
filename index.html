@@ -6,9 +6,9 @@
   <meta name="description" content="梦幻镜像 Dream Mirror 将参考视频重建为可编辑工程，支持逐镜对照与定向修订。">
   <meta name="theme-color" content="#f8f7fa">
   <title>Dream Mirror · 梦幻镜像</title>
-  <link rel="stylesheet" href="style.css?v=shared-timeline-v1">
+  <link rel="stylesheet" href="style.css?v=doubao-cc-v1">
   <script defer src="assets/motion/frames.js"></script>
-  <script defer src="app.js?v=shared-timeline-v1"></script>
+  <script defer src="app.js?v=doubao-cc-v1"></script>
 </head>
 <body>
   <header class="header" id="top">
@@ -35,8 +35,8 @@
         </div>
       </div>
       <figure class="hero-frame">
-        <img src="assets/character.jpg" width="1348" height="836" fetchpriority="high" alt="Dream Mirror 复刻的戴耳机角色坐在电脑前，抬手准备操作">
-        <figcaption><span>豆包 × 剪映复刻</span><time datetime="PT4.75S">00:04.75</time></figcaption>
+        <img src="assets/doubao/cc-v1-studio.jpg" width="1280" height="720" fetchpriority="high" alt="Dream Mirror 复刻的戴耳机角色坐在电脑前，抬手准备操作">
+        <figcaption><span>豆包 × 剪映 · Claude Code 版</span><time datetime="PT4.75S">00:04.75</time></figcaption>
       </figure>
     </section>
 
@@ -447,29 +447,42 @@
             <p class="eyebrow">案例演示</p>
             <h2 id="demo-title">豆包 × 剪映</h2>
           </div>
-          <p>复刻剪映官网的首屏短片。同步查看角色换入和手势细化，也可以直接跳到按键接触。</p>
+          <p>Claude Code 按统一镜头规格重建整段工作视频。左侧可切换官网原片或上一版，右侧为本轮重建。</p>
         </div>
         <div class="demo-top">
           <div class="view-controls" role="group" aria-label="对照版本">
             <button type="button" data-view="reference" aria-pressed="true">官网对照</button>
-            <button type="button" data-view="iterations" aria-pressed="false">修订前后</button>
+            <button type="button" data-view="iterations" aria-pressed="false">与上一版对照</button>
           </div>
           <span class="media-meta">29.67 秒 <span>·</span> 24 fps <span>·</span> 712 帧</span>
         </div>
         <div class="screen">
           <div class="screen-labels">
             <span id="left-label">剪映官网参考</span>
-            <span><i aria-hidden="true"></i> Dream Mirror · 手部细化版</span>
+            <span><i aria-hidden="true"></i> Dream Mirror · Claude Code 重建</span>
           </div>
-          <video id="comparison" controls playsinline preload="none" poster="assets/reference-poster.jpg" src="assets/doubao-reference.mp4" aria-label="剪映官网参考与 Dream Mirror 手部细化版同步对照"></video>
+          <video id="comparison" controls playsinline preload="none" width="1472" height="414" poster="assets/doubao/cc-v1-reference.jpg" src="assets/doubao/cc-v1-reference.mp4" aria-label="剪映官网参考与 Dream Mirror Claude Code 版同步对照"></video>
         </div>
-        <p class="video-error" id="video-error" role="status" hidden>播放器暂时无法加载。<a id="download-video" href="assets/doubao-reference.mp4">打开对照视频</a></p>
+        <p class="video-error" id="video-error" role="status" hidden>播放器暂时无法加载。<a id="download-video" href="assets/doubao/cc-v1-reference.mp4">打开对照视频</a></p>
         <div class="chapters" role="group" aria-label="跳到关键镜头">
           <span>关键镜头</span>
-          <button type="button" data-time="4.75"><time datetime="PT4.75S">00:04</time> 桌前手势</button>
-          <button type="button" data-time="12.4167"><time datetime="PT12.4167S">00:12</time> 指尖落键</button>
-          <button type="button" data-time="24.5"><time datetime="PT24.5S">00:24</time> 手伸向镜头</button>
+          <button type="button" data-time="5.125"><time datetime="PT5.125S">00:05.13</time> 桌前眨眼</button>
+          <button type="button" data-time="12.4167"><time datetime="PT12.4167S">00:12.42</time> 指尖落键</button>
+          <button type="button" data-time="17.5"><time datetime="PT17.5S">00:17.50</time> 剪辑工作台</button>
+          <button type="button" data-time="24.5"><time datetime="PT24.5S">00:24.50</time> 手伸向镜头</button>
         </div>
+        <figure class="doubao-repair-evidence" aria-labelledby="doubao-blink-title">
+          <figcaption>
+            <p class="eyebrow">同帧返修 · 第 123 帧</p>
+            <h3 id="doubao-blink-title">把眨眼对齐到原片</h3>
+            <p>校准 5.13 秒附近的合眼与睁眼节奏。编码前仅 10 帧变化，原有按键和工作台镜头通过回归。桌前镜头评分 0.412 → 0.416。</p>
+          </figcaption>
+          <div class="doubao-repair-frames" role="list" aria-label="第 123 帧眼部局部对照">
+            <div role="listitem"><img src="assets/doubao/blink-reference.jpg" width="500" height="300" loading="lazy" alt="官网原片第 123 帧，人物闭眼"><span>原片</span></div>
+            <div role="listitem"><img src="assets/doubao/blink-previous.jpg" width="500" height="300" loading="lazy" alt="上一版第 123 帧，人物睁眼"><span>上一版</span></div>
+            <div role="listitem"><img src="assets/doubao/blink-rebuild.jpg" width="500" height="300" loading="lazy" alt="Claude Code 重建第 123 帧，人物眼睑收拢"><span>本轮重建</span></div>
+          </div>
+        </figure>
       </div>
     </section>
 
@@ -479,7 +492,7 @@
           <p class="eyebrow">同帧评估</p>
           <h2 id="performance-title">修订效果</h2>
         </div>
-        <p>以同一官网原片为参考，追踪四个阶段的表现，同时查看局部修改有没有改善目标镜头。</p>
+        <p>以同一官网原片和 14 个镜头窗口评估各版，结合局部分数追踪定向返修的效果。</p>
       </div>
       <div class="results">
         <article class="chart-card" aria-labelledby="chart-title">
@@ -491,7 +504,8 @@
             <div class="bar-row"><span>初版复刻</span><span class="track"><span style="--score:50.1%"></span></span><strong>0.501</strong></div>
             <div class="bar-row"><span>镜头优化</span><span class="track"><span style="--score:57.2%"></span></span><strong>0.572</strong></div>
             <div class="bar-row"><span>角色换入</span><span class="track"><span style="--score:56.9%"></span></span><strong>0.569</strong></div>
-            <div class="bar-row final"><span>手部细化</span><span class="track"><span style="--score:55.8%"></span></span><strong>0.558</strong></div>
+            <div class="bar-row"><span>手部细化</span><span class="track"><span style="--score:55.8%"></span></span><strong>0.558</strong></div>
+            <div class="bar-row final"><span>CC 重建</span><span class="track"><span style="--score:55.9%"></span></span><strong>0.559</strong></div>
           </div>
           <p class="chart-note">Moodreel 综合评分，0–1，越高越接近参考。</p>
         </article>

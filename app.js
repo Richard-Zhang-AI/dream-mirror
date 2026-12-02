@@ -6,13 +6,13 @@ const viewButtons = [...document.querySelectorAll("[data-view]")];
 const views = {
   reference: {
     label: "剪映官网参考",
-    source: "assets/doubao-reference.mp4",
-    poster: "assets/reference-poster.jpg",
+    source: "assets/doubao/cc-v1-reference.mp4",
+    poster: "assets/doubao/cc-v1-reference.jpg",
   },
   iterations: {
-    label: "Dream Mirror · 初版复刻",
-    source: "assets/doubao-iterations.mp4",
-    poster: "assets/iterations-poster.jpg",
+    label: "Dream Mirror · 上一版",
+    source: "assets/doubao/cc-v1-previous.mp4",
+    poster: "assets/doubao/cc-v1-previous.jpg",
   },
 };
 let pendingTime = 0;
@@ -35,7 +35,7 @@ viewButtons.forEach((button) => {
     }
     const view = views[button.dataset.view];
     leftLabel.textContent = view.label;
-    player.setAttribute("aria-label", view.label + "与 Dream Mirror 手部细化版同步对照");
+    player.setAttribute("aria-label", view.label + "与 Dream Mirror Claude Code 版同步对照");
     player.poster = view.poster;
     openVideo.href = view.source;
     errorNotice.hidden = true;
@@ -125,8 +125,12 @@ seedanceNarrow.addEventListener("change", () => {
   if (seedanceMode === "film") setSeedanceClip(seedanceMode, seedanceComparison.currentTime, !seedanceComparison.paused);
 });
 setSeedanceClip(seedanceMode);
-player.addEventListener("play", () => seedanceComparison.pause());
-seedanceComparison.addEventListener("play", () => player.pause());
+player.addEventListener("play", () => {
+  if (!player.paused) seedanceComparison.pause();
+});
+seedanceComparison.addEventListener("play", () => {
+  if (!seedanceComparison.paused) player.pause();
+});
 
 const motionScrub = document.querySelector("#motion-scrub");
 const motionImage = document.querySelector("#motion-image");
